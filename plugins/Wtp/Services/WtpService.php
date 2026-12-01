@@ -14,6 +14,7 @@ namespace Plugin\Wtp\Services;
 
 use Beike\Models\Country;
 use Beike\Models\Order;
+use Beike\Repositories\OrderRepo;
 use Beike\Services\StateMachineService;
 use Beike\Shop\Services\PaymentService;
 use Illuminate\Support\Facades\Log;
@@ -46,7 +47,16 @@ class WtpService extends PaymentService
      */
     public static function getInstance($orderId)
     {
-        $order = Order::query()->find($orderId);
+        $customer = current_customer();
+        $order    = OrderRepo::getOrderByIdOrNumber($orderId, $customer);
+
+        if (! $order && ! $customer) {
+            $order = Order::query()->find($orderId);
+        }
+
+        if (! $order || (! $customer && ! OrderRepo::isGuestOrderAuthorized($order))) {
+            throw new \Exception(trans('shop/order.invalid_order'));
+        }
 
         return new self($order);
     }
