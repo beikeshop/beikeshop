@@ -23,7 +23,9 @@ php artisan beikeshop:install --force
 # One-click script installation
 ./install.sh
 
-# Docker deployment
+# Docker deployment (from the repository root)
+cp .env.example .env
+printf "\nAPP_CODE_PATH=.\nDB_HOST=mysql\n" >> .env
 docker compose --profile nginx up -d --build
 docker compose exec nginx php artisan beikeshop:install --force
 ```

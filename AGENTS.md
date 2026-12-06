@@ -264,7 +264,7 @@ cd beikeshop
 
 # Configure environment
 cp .env.example .env
-vim .env
+printf "\nAPP_CODE_PATH=.\nDB_HOST=mysql\n" >> .env
 
 # Start services (Nginx + PHP by default)
 docker compose --profile nginx up -d --build
