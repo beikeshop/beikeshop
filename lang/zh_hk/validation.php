@@ -117,6 +117,7 @@ return [
     'uploaded'             => ':attribute 上傳失敗。',
     'url'                  => ':attribute 的格式錯誤。',
     'uuid'                 => ':attribute 必須是有效的 UUID。',
+    'captcha'              => ':attribute 不正確。',
     'attributes'           => [
         'address'                  => '地址',
         'age'                      => '年齡',

@@ -2,6 +2,7 @@
 
 namespace Beike\Models;
 
+use Database\Factories\ProductSkuFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ProductSku extends Base
@@ -17,6 +18,14 @@ class ProductSku extends Base
     ];
 
     protected $appends = ['image'];
+
+    /**
+     * Create a new factory instance for the model.
+     */
+    protected static function newFactory(): ProductSkuFactory
+    {
+        return ProductSkuFactory::new();
+    }
 
     public function product()
     {

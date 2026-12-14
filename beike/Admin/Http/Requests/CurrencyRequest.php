@@ -3,6 +3,7 @@
 namespace Beike\Admin\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CurrencyRequest extends FormRequest
 {
@@ -23,9 +24,19 @@ class CurrencyRequest extends FormRequest
      */
     public function rules()
     {
+        $currency = $this->route('currency');
+        $currencyId = is_object($currency) && method_exists($currency, 'getKey')
+            ? $currency->getKey()
+            : $this->route('id');
+
+        $codeRule = Rule::unique('currencies', 'code');
+        if ($currencyId) {
+            $codeRule->ignore($currencyId);
+        }
+
         $rules = [
             'name'          => 'required',
-            'code'          => 'required|max:16',
+            'code'          => ['required', 'max:16', $codeRule],
             'symbol_left'   => 'max:16',
             'symbol_right'  => 'max:16',
             'value'         => 'required',
@@ -55,6 +66,7 @@ class CurrencyRequest extends FormRequest
     {
         $messages          = parent::messages();
         $messages['value'] = trans('currency.error_value');
+        $messages['code.unique'] = trans('currency.error_code');
 
         return $messages;
     }

@@ -2,11 +2,12 @@
 
 namespace Beike\Admin\Services;
 
+use Beike\Admin\Services\Contracts\ProductServiceInterface;
 use Beike\Models\Product;
 use Beike\Models\ProductSku;
 use Illuminate\Support\Facades\DB;
 
-class ProductService
+class ProductService implements ProductServiceInterface
 {
     public function create(array $data): Product
     {
@@ -18,6 +19,11 @@ class ProductService
     public function update(Product $product, array $data): Product
     {
         return $this->createOrUpdate($product, $data);
+    }
+
+    public function delete(Product $product): bool
+    {
+        return $product->delete();
     }
 
     protected function createOrUpdate(Product $product, array $data): Product
@@ -43,6 +49,7 @@ class ProductService
             $data['variables'] = json_decode($data['variables'] ?? '[]');
             $data['shipping']  = (bool) ($data['shipping'] ?? 1);
             $data['video']     = $data['video'] ?? '';
+            $data['images']    = $data['images'] ?? [];
             $product->fill($data);
             $product->updated_at = now();
             $product->save();

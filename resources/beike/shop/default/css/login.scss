@@ -17,6 +17,18 @@ body.page-login, body.page-forgotten {
     margin-left: 0;
   }
 
+  .captcha-wrapper {
+    .el-form-item__label {
+      float: none;
+    }
+
+    .captcha-input {
+      width: calc(100% - 155px);
+      flex: 0 0 calc(100% - 155px);
+      margin-right: 10px;
+    }
+  }
+
   .login-alert {
     .layui-layer-btn0 {
       background-color: #222;

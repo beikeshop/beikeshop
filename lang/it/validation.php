@@ -117,6 +117,7 @@ return [
     'uploaded'             => ':attribute non è stato caricato.',
     'url'                  => 'Il formato del campo :attribute non è valido.',
     'uuid'                 => ':attribute deve essere un UUID valido.',
+    'captcha'              => ':attribute non è corretto.',
     'attributes'           => [
         'address'                  => 'indirizzo',
         'age'                      => 'età',

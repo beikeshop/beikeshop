@@ -120,7 +120,7 @@ class SendGridTransport extends AbstractTransport
     {
         $from        = $email->getFrom();
         $fromAddress = array_keys($from)[0] ?? '';
-        $fromName    = $from[$fromAddress]  ?? '';
+        $fromName    = $from[$fromAddress]     ?? '';
 
         // 验证发件人地址
         if (empty($fromAddress)) {

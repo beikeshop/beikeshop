@@ -19,8 +19,6 @@ class Country extends Base
 {
     use HasFactory;
 
-    public const CONTINENTS = ['AF', 'AN', 'AS', 'EU', 'NA', 'OA', 'SA', 'null'];
-
     protected $fillable = ['name', 'country_id', 'code', 'continent', 'sort_order', 'active'];
 
     protected $appends = ['continent_format'];
@@ -37,6 +35,7 @@ class Country extends Base
 
     public function getContinentFormatAttribute(): string
     {
-        return trans('country.' . $this->continent);
+        return Continent::query()->where('code', $this->continent)->value('name')
+            ?: trans('country.' . $this->continent);
     }
 }

@@ -133,11 +133,12 @@ class DesignService
         }
 
         $content['image']           = is_string($content['image']) ? $content['image'] : $content['image']['src'];
-        $content['image_alt']       = $image['alt'][locale()]           ?? '';
-        $content['title']           = $content['title'][locale()]       ?? '';
-        $content['image_position']  = $content['image_position']        ?? 'right';
-        $content['text_position']   = $content['text_position']         ?? 'left';
-        $content['sub_title']       = $content['sub_title'][locale()]   ?? '';
+        $content['image_srcset']    = image_srcset($content['image']);
+        $content['image_alt']       = $image['alt'][locale()]             ?? '';
+        $content['title']           = $content['title'][locale()]             ?? '';
+        $content['image_position']  = $content['image_position']     ?? 'right';
+        $content['text_position']   = $content['text_position']       ?? 'left';
+        $content['sub_title']       = $content['sub_title'][locale()]     ?? '';
         $content['description']     = $content['description'][locale()] ?? '';
         $content['link']            = self::handleLink($content['link']['type'], $content['link']['value']);
 
@@ -177,8 +178,8 @@ class DesignService
         }
 
         $content['images']     = self::handleImages($images);
-        $content['full']       = $content['full']                ?? false;
-        $content['title']      = $content['title'][locale()]     ?? '';
+        $content['full']       = $content['full']                    ?? false;
+        $content['title']      = $content['title'][locale()]         ?? '';
         $content['sub_title']  = $content['sub_title'][locale()] ?? '';
 
         return $content;
@@ -193,7 +194,7 @@ class DesignService
      */
     private static function handleIcons($content): array
     {
-        $content['title']     = $content['title'][locale()]     ?? '';
+        $content['title']     = $content['title'][locale()]         ?? '';
         $content['sub_title'] = $content['sub_title'][locale()] ?? '';
 
         if (empty($content['images'])) {
@@ -204,6 +205,7 @@ class DesignService
         foreach ($content['images'] as $image) {
             $images[] = [
                 'image'      => image_origin($image['image']['src'] ?? $image['image'] ?? ''),
+                'image_srcset' => image_srcset($image['image']['src'] ?? $image['image'] ?? ''),
                 'image_alt'  => $image['image']['alt'][locale()] ?? '',
                 'text'       => $image['text'][locale()]         ?? '',
                 'sub_text'   => $image['sub_text'][locale()]     ?? '',
@@ -248,7 +250,7 @@ class DesignService
             $tabs[$index]['title'] = $tab['title'][locale()] ?? '';
             $productsIds           = $tab['products'];
             if ($productsIds) {
-                $tabs[$index]['products'] = ProductRepo::getProductsByIds($productsIds)->jsonSerialize();
+                $tabs[$index]['products'] = ProductRepo::getSimpleProductsByIds($productsIds)->jsonSerialize();
             }
         }
         $content['tabs']  = $tabs;
@@ -266,7 +268,12 @@ class DesignService
     private static function handlePage($content): array
     {
         $content['title'] = $content['title'][locale()] ?? '';
-        $items            = PageRepo::getPagesByIds($content['items'])->jsonSerialize();
+        if (($content['source'] ?? 'custom') === 'latest') {
+            $limit = max(1, (int) ($content['limit'] ?? 4));
+            $items = PageRepo::getLatestPages($limit)->jsonSerialize();
+        } else {
+            $items = PageRepo::getPagesByIds($content['items'] ?? [])->jsonSerialize();
+        }
         $items            = hook_filter('service.design.module.page.handle', $items);
         $content['items'] = $items;
 
@@ -282,7 +289,7 @@ class DesignService
      */
     private static function handleProducts($content): array
     {
-        $content['products'] = ProductRepo::getProductsByIds($content['products'])->jsonSerialize();
+        $content['products'] = ProductRepo::getSimpleProductsByIds($content['products'])->jsonSerialize();
         $content['title']    = $content['title'][locale()] ?? '';
 
         return $content;
@@ -299,6 +306,7 @@ class DesignService
         }
 
         foreach ($images as $index => $image) {
+            $imagePath = '';
             if (is_string($image['image'])) {
                 $imagePath = $image['image'];
             } elseif (isset($image['image']['src'])) {
@@ -308,7 +316,8 @@ class DesignService
             }
 
             $images[$index]['image']          = image_origin($imagePath ?? '');
-            $images[$index]['image_path']     = $imagePath                       ?? '';
+            $images[$index]['image_srcset']   = image_srcset($imagePath);
+            $images[$index]['image_path']     = $imagePath                      ?? '';
             $images[$index]['image_alt']      = $image['image']['alt'][locale()] ?? '';
             $images[$index]['type']           = strpos($imagePath, '.mp4') !== false ? 'video' : 'image';
             $images[$index]['sub_title']      = $image['sub_title'][locale()] ?? '';
@@ -344,7 +353,7 @@ class DesignService
 
     private static function sanitizeModuleData(array $moduleData): array
     {
-        $code    = $moduleData['code']    ?? '';
+        $code    = $moduleData['code'] ?? '';
         $content = $moduleData['content'] ?? [];
 
         if (! is_array($content)) {

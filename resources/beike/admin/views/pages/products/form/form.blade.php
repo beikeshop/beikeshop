@@ -554,7 +554,7 @@
               <input type="hidden" name="brand_id" value="{{ old('brand_id', $product->brand_id ?? '') }}"/>
             </x-admin::form.row>
             @endhookwrapper
-            <x-admin-form-select :title="__('admin/tax_class.index')" name="tax_class_id" :value="old('tax_class_id', $product->tax_class_id ?? '')" :options="$tax_classes" key="id" label="title"/>
+            <x-admin-form-select :title="__('admin/tax_class.index')" name="tax_class_id" :value="old('tax_class_id', (int) ($product->tax_class_id ?? 0))" :options="$tax_classes" key="id" label="title"/>
             <x-admin-form-select name="shipping" :title="__('admin/common.shipping')" :value="old('shipping', $product->shipping ?? 1)" :options="[['title' => __('common.yes'), 'id' => 1], ['title' => __('common.no'),'id' => 0]]" key="id" label="title"/>
 
             @hook('admin.product.edit.extra')
@@ -1671,17 +1671,30 @@
       });
     });
 
-    // 回车键 功能修改为 tab建的功能
-    $(document).on('keydown', '*', function (e) {
+    // 回车键功能仅作用于商品编辑主表单，避免影响 AI 抽屉等外部输入区
+    $(document).on('keydown', 'form#app :input:visible:not([disabled]):not([readonly])', function (e) {
       if (e.keyCode == 13) {
         e.preventDefault();
         var inputs = $(this).parents("form").eq(0).find(":input:visible:not([disabled]):not([readonly])");
+        if (!inputs || !inputs.length) {
+          return false;
+        }
+
         var idx = inputs.index(this);
-        if (idx == inputs.length - 1) {
-          inputs[0].select()
+        if (idx < 0 || idx >= inputs.length - 1) {
+          if (inputs[0] && typeof inputs[0].focus === 'function') {
+            inputs[0].focus();
+          }
+          if (inputs[0] && typeof inputs[0].select === 'function') {
+            inputs[0].select();
+          }
         } else {
-          inputs[idx + 1].focus();
-          inputs[idx + 1].select();
+          if (inputs[idx + 1] && typeof inputs[idx + 1].focus === 'function') {
+            inputs[idx + 1].focus();
+          }
+          if (inputs[idx + 1] && typeof inputs[idx + 1].select === 'function') {
+            inputs[idx + 1].select();
+          }
         }
         return false;
       }

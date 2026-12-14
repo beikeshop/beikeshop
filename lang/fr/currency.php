@@ -22,4 +22,5 @@ return [
     'symbol_right'   => 'bon signe',
     'thousand_point' => ',',
     'value'          => 'valeur du taux de change',
+    'error_code'     => 'Le code de devise existe déjà.',
 ];

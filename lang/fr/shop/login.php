@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Nécessite l\'approbation de l\'administrateur du back-office pour se connecter',
     'third_party_logins'      => 'à noter',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email déjà utilisé, veuillez utiliser une autre adresse e-mail',
     'email_address_deleted'   => 'L\'email est déjà occupé, veuillez utiliser un autre pour vous inscrire',
 ];

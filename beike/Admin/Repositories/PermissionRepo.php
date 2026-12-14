@@ -12,6 +12,7 @@
 
 namespace Beike\Admin\Repositories;
 
+use Beike\Ai\Support\AiPermissionCatalog;
 use Beike\Models\AdminUser;
 use Spatie\Permission\Exceptions\PermissionDoesNotExist;
 use Spatie\Permission\Models\Role;
@@ -78,9 +79,11 @@ class PermissionRepo
             ['title' => trans('admin/common.file_manager'), 'permissions' => $this->getFileManagerPermissions()],
             ['title' => trans('admin/common.zone'), 'permissions' => $this->getZonePermissions()],
             ['title' => trans('admin/common.country'), 'permissions' => $this->getCountryPermissions()],
+            ['title' => trans('admin/common.continent'), 'permissions' => $this->getContinentPermissions()],
             ['title' => trans('admin/common.help_index'), 'permissions' => $this->getHelpPermissions()],
             ['title' => trans('admin/common.account_index'), 'permissions' => $this->getAccountPermissions()],
             ['title' => '邮件发送记录', 'permissions' => $this->getMailLogPermissions()],
+            ['title' => 'AI 助手', 'permissions' => $this->getAiPermissions()],
         ];
 
         $corePermissions   = hook_filter('role.permissions.all', $corePermissions);
@@ -452,6 +455,14 @@ class PermissionRepo
         return hook_filter('role.country_permissions', $items);
     }
 
+    private function getContinentPermissions(): array
+    {
+        $routes = ['continents_index', 'continents_create', 'continents_update', 'continents_delete'];
+        $items  = $this->getPermissionList('continent', $routes);
+
+        return hook_filter('role.continent_permissions', $items);
+    }
+
     private function getHelpPermissions(): array
     {
         $routes = ['help_index'];
@@ -557,6 +568,41 @@ class PermissionRepo
         $items  = $this->getPermissionList('mail_log', $routes);
 
         return hook_filter('role.mail_log_permissions', $items);
+    }
+
+    /**
+     * AI 助手权限列表
+     *
+     * @return array
+     */
+    private function getAiPermissions(): array
+    {
+        $routes = AiPermissionCatalog::routeCodes();
+
+        $items = [];
+        foreach ($routes as $route) {
+            $name    = $this->getAiPermissionName($route);
+            $items[] = [
+                'code'     => $route,
+                'name'     => $name,
+                'selected' => $this->hasPermission($route),
+            ];
+        }
+
+        return hook_filter('role.ai_permissions', $items);
+    }
+
+    /**
+     * 获取 AI 权限名称
+     *
+     * @param string $permission
+     * @return string
+     */
+    private function getAiPermissionName(string $permission): string
+    {
+        $names = AiPermissionCatalog::displayNames();
+
+        return $names[$permission] ?? $permission;
     }
 
     /**

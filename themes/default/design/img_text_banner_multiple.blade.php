@@ -12,7 +12,7 @@
         <div class="col-lg {{ count($content['images']) % 2 == 0 ? 'col-6' : 'col' }}">
           <a href="{{ $image['url'] ?: 'javascript:void(0)' }}" class="text-decoration-none image-wrap">
             <div class="image-item d-flex justify-content-center">
-              <img src="{{ $image['image'] }}" class="img-fluid seo-img" alt="{{ $image['image_alt'] ?? ''}}">
+              <img src="{{ $image['image'] }}" @include('design._responsive_image', ['image' => $image, 'sizes' => design_image_sizes($content['module_size'] ?? 'container-fluid', max(1, count($content['images'])), (count($content['images']) % 2 == 0 ? 2 : max(1, count($content['images']))), 992)]) class="img-fluid seo-img" alt="{{ $image['image_alt'] ?? ''}}">
             </div>
             <div class="text-wrap">
               @if ($image['sub_text'])

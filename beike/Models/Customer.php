@@ -27,7 +27,7 @@ class Customer extends AuthUser implements JWTSubject
         'rejected',
     ];
 
-    protected $fillable = ['name', 'email', 'password', 'status', 'avatar', 'customer_group_id', 'locale', 'active', 'from', 'last_password_changed_at'];
+    protected $fillable = ['name', 'email', 'password', 'status', 'avatar', 'customer_group_id', 'locale', 'active', 'from', 'ip', 'user_agent', 'last_password_changed_at'];
 
     protected function serializeDate(\DateTimeInterface $date): string
     {
@@ -37,6 +37,11 @@ class Customer extends AuthUser implements JWTSubject
     public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
     }
 
     public function customerGroup(): BelongsTo

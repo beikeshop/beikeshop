@@ -147,10 +147,43 @@ class PageRepo
      */
     public static function getPagesByIds($pageIds): AnonymousResourceCollection
     {
-        $pages = Page::query()
+        $pageIds = array_values(array_filter(array_map('intval', (array) $pageIds), function ($id) {
+            return $id > 0;
+        }));
+
+        if (empty($pageIds)) {
+            return PageSimple::collection(collect());
+        }
+
+        $builder = Page::query()
             ->with('description')
             ->whereIn('id', $pageIds)
+            ->where('active', true);
+
+        $driver = DB::connection()->getDriverName();
+        if ($driver == 'mysql') {
+            $ids = implode(',', $pageIds);
+            $builder->orderByRaw("FIELD(id, {$ids})");
+        } else {
+            $caseWhen = collect($pageIds)->map(function ($id, $index) {
+                return "WHEN id = $id THEN $index";
+            })->implode(' ');
+            $builder->orderByRaw("CASE {$caseWhen} ELSE 99999999 END");
+        }
+
+        $pages = $builder->get();
+
+        return PageSimple::collection($pages);
+    }
+
+    public static function getLatestPages(int $limit): AnonymousResourceCollection
+    {
+        $pages = Page::query()
+            ->with('description')
             ->where('active', true)
+            ->where('page_category_id', '>', 0)
+            ->orderByDesc('id')
+            ->limit(max(1, $limit))
             ->get();
 
         return PageSimple::collection($pages);

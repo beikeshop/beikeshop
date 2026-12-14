@@ -40,14 +40,14 @@
         </div>
         <div class="d-flex">
           <el-form-item label="{{ __('address.country') }}" required class="w-50">
-            <el-select v-model="form.country_id" class="w-100" filterable placeholder="{{ __('address.country_id') }}" @change="countryChange">
+            <el-select filterable v-model="form.country_id" class="w-100" filterable placeholder="{{ __('address.country_id') }}" @change="countryChange">
               <el-option v-for="item in source.countries" :key="item.id" :label="item.name"
               :value="item.id">
               </el-option>
             </el-select>
           </el-form-item>
           <el-form-item prop="zone_id" label="{{ __('address.zone') }}" class="w-50 ms-3">
-            <el-select v-model="form.zone_id" class="w-100" filterable placeholder="{{ __('address.zone') }}">
+            <el-select filterable v-model="form.zone_id" class="w-100" filterable placeholder="{{ __('address.zone') }}">
               <el-option v-for="item in source.zones" :key="item.id" :label="item.name"
                 :value="item.id">
               </el-option>

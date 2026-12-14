@@ -15,6 +15,7 @@ namespace Beike\Shop\Providers;
 use Beike\Models\AdminUser;
 use Beike\Plugin\Manager;
 use Exception;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -52,6 +53,8 @@ class PluginServiceProvider extends ServiceProvider
             if (isset($argv[1]) && in_array($argv[1], $migrateCommands)) {
                 return;
             }
+            // 命令行模式下需要手动加载设置，否则插件状态无法正确获取
+            load_settings();
         }
 
         $manager              = app('plugin');
@@ -93,7 +96,15 @@ class PluginServiceProvider extends ServiceProvider
         if (file_exists($filePath)) {
             $className = "Plugin\\{$pluginCode}\\Bootstrap";
             if (method_exists($className, 'boot')) {
-                (new $className)->boot();
+                try {
+                    (new $className)->boot();
+                } catch (\Throwable $e) {
+                    Log::error('Plugin bootstrap failed', [
+                        'plugin'  => $pluginCode,
+                        'message' => $e->getMessage(),
+                        'trace'   => $e->getTraceAsString(),
+                    ]);
+                }
             }
         }
     }

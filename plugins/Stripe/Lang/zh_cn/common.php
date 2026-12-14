@@ -11,9 +11,9 @@
  */
 
 return [
-    'publishable_key'     => '公钥',
-    'webhook_secret'      => 'Webhook 密钥',
-    'webhook_secret_desc' => <<<'HTML'
+    'publishable_key' => '公钥',
+    'webhook_secret'  => 'Webhook 密钥',
+    'webhook_secret_desc' => <<<HTML
 <div class="mt-2 rounded-3 border border-warning-subtle bg-light p-3">
   <div class="fw-bold mb-2">如何获取这个值</div>
   <div class="text-muted mb-2">如需验证 Stripe Webhook 签名，请填写签名密钥，通常以 <code>whsec_</code> 开头。不要填写 API 密钥，例如 <code>sk_test_...</code> 或 <code>sk_live_...</code>。</div>

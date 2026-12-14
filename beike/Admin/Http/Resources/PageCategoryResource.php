@@ -22,10 +22,12 @@ class PageCategoryResource extends JsonResource
 
         return [
             'id'               => $this->id,
+            'parent_id'        => $this->parent_id,
             'active'           => $this->active,
             'title'            => $description->title ?? '',
             'title_format'     => sub_string($description->title ?? '', 64),
-            'summary'          => $description->summary ?? '',
+            'parent_title'     => $this->parent?->description?->title ?? '',
+            'summary'          => $description->summary               ?? '',
             'summary_format'   => sub_string($description->summary ?? '', 128),
             'meta_title'       => $description->meta_title       ?? '',
             'meta_description' => $description->meta_description ?? '',

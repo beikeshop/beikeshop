@@ -146,5 +146,7 @@ return [
         'checkout'             => 'チェックアウト設定',
         'picture'              => '画像設定',
         'mail'                 => 'メール設定',
+        'ai'                   => 'AI設定',
+        'mcp_api_key'          => 'MCP APIキー',
     ],
 ];

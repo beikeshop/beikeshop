@@ -162,6 +162,51 @@ class SettingController extends Controller
         return view('admin::pages.setting.system_authorization', $data);
     }
 
+    public function aiSettings()
+    {
+        $data = [];
+        $data = hook_filter('admin.setting.ai.data', $data);
+
+        return view('admin::pages.setting.ai', $data);
+    }
+
+    public function ucpAuthSettings()
+    {
+        $data = [
+            'ucp_oauth_enabled'       => (int) system_setting('base.ucp_oauth_enabled', 1),
+            'ucp_oauth_client_id'     => (string) system_setting('base.ucp_oauth_client_id', ''),
+            'ucp_oauth_client_secret' => (string) system_setting('base.ucp_oauth_client_secret', ''),
+            'docs'                    => [
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_home'),
+                    'url'   => 'https://ucp.dev/',
+                ],
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_overview'),
+                    'url'   => 'https://ucp.dev/specification/overview/',
+                ],
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_concepts'),
+                    'url'   => 'https://ucp.dev/documentation/core-concepts/',
+                ],
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_mcp_oauth2'),
+                    'url'   => 'https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials',
+                ],
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_oauth2'),
+                    'url'   => 'https://www.rfc-editor.org/rfc/rfc6749',
+                ],
+                [
+                    'label' => trans('admin/setting.ucp_auth_doc_bearer'),
+                    'url'   => 'https://www.rfc-editor.org/rfc/rfc6750',
+                ],
+            ],
+        ];
+
+        return view('admin::pages.setting.ucp_auth', $data);
+    }
+
     /**
      * 更新系统设置
      *
@@ -381,6 +426,24 @@ class SettingController extends Controller
                         'url'       => admin_route('settings.system_authorization'),
                         'icon'      => 'bi bi-person-circle',
                     ],
+                    [
+                        'title'     => trans('admin/common.settings.ai'),
+                        'sub_title' => trans('admin/setting.ai_help'),
+                        'url'       => admin_route('settings.ai'),
+                        'icon'      => 'bi bi-robot',
+                    ],
+                    [
+                        'title'     => trans('admin/setting.ucp_auth_title'),
+                        'sub_title' => trans('admin/setting.ucp_auth_sub_title'),
+                        'url'       => admin_route('settings.ucp_auth'),
+                        'icon'      => 'bi bi-shield-lock',
+                    ],
+                    [
+                        'title'     => trans('admin/common.settings.mcp_api_key'),
+                        'sub_title' => trans('admin/setting.mcp_api_key_help'),
+                        'url'       => admin_route('ai.mcp-keys.index'),
+                        'icon'      => 'bi bi-key',
+                    ],
                 ],
             ],
             [
@@ -415,6 +478,12 @@ class SettingController extends Controller
                         'sub_title' => trans('admin/setting.countries_help'),
                         'url'       => admin_route('countries.index'),
                         'icon'      => 'bi bi-buildings',
+                    ],
+                    [
+                        'title'     => trans('admin/common.continents_index'),
+                        'sub_title' => trans('admin/setting.continents_help'),
+                        'url'       => admin_route('continents.index'),
+                        'icon'      => 'bi bi-globe2',
                     ],
                     [
                         'title'     => trans('admin/common.zones_index'),

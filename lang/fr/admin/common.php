@@ -146,5 +146,7 @@ return [
         'checkout'               => 'Paramètres de paiement',
         'picture'                => 'Paramètres des images',
         'mail'                   => 'Paramètres de messagerie',
+        'ai'                     => 'Paramètres AI',
+        'mcp_api_key'            => 'Clé API MCP',
     ],
 ];

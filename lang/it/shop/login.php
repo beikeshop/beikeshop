@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Per effettuare il collegamento è necessario un esame da parte di un back board',
     'third_party_logins'      => 'Vale la pena citare',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email è già in uso, utilizza un altro indirizzo email!!',
     'email_address_deleted'   => 'L\'email è già occupata, usa un\'altra per registrarti',
 ];

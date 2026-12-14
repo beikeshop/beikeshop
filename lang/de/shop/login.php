@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Sie können sich nur anmelden, wenn der backstage-chefredakteur sie geprüft hat',
     'third_party_logins'      => 'erwähnenswert',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email wurde schon genutzt. Bitte wechseln sie ihre e-mail-adresse aus',
     'email_address_deleted'   => 'E-Mail wird bereits verwendet, bitte verwenden Sie ein anderes zum Registrieren',
 ];

@@ -14,6 +14,7 @@ return [
     'approved'       => 'A été vérifié',
     'customer_group' => 'groupe d\'utilisateurs',
     'email'          => 'Email',
+    'ip'             => 'IP d\'inscription',
     'from'           => 'source enregistrée',
     'name'           => 'Nom',
     'pending'        => 'À examiner',

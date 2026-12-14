@@ -146,5 +146,7 @@ return [
         'checkout'             => '結帳設定',
         'picture'              => '圖片設定',
         'mail'                 => '郵件設定',
+        'ai'                   => 'AI 設置',
+        'mcp_api_key'          => 'MCP API 密鑰',
     ],
 ];

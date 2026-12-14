@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => 'Impossibile eliminare l\'account di root',
     'error_email'            => 'Si prega di inserire il formato email corretto',
+    'user_agent'         => 'User-Agent (identificativo browser)',
     'confirm_delete_address' => 'Sei sicuro di voler eliminare l\'indirizzo?',
 ];

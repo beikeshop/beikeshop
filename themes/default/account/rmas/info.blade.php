@@ -119,7 +119,7 @@
         </div>
         <div class="modal-body">
           <form id="shipping-form">
-            <div class="form-group">
+            <div class="form-group mb-3">
               <label for="express_com">{{ __('shop/account/rma.express_company') }}</label>
               <input type="text" class="form-control" id="express_com" name="express_com" required>
             </div>

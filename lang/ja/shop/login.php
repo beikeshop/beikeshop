@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'ログインするにはバックグラウンド管理者のチェックが必要です',
     'third_party_logins'      => '言及する価値がある',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'please enter captcha',
+
     'email_address_error'     => ':emailは既に使用中です。メールアドレスを変更してください。',
     'email_address_deleted'   => 'emailは既に占有されています。他のものを使用して登録してください',
 ];

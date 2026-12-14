@@ -14,6 +14,7 @@ return [
     'approved'       => 'Approved',
     'customer_group' => 'Group',
     'email'          => 'Email',
+'ip'              => 'Registration IP',
     'from'           => 'From',
     'name'           => 'Name',
     'pending'        => 'Pending',

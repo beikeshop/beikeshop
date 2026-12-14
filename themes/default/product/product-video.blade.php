@@ -24,7 +24,7 @@
 
 @push('add-scripts')
   <script>
-    const videoUrl = '{!! $product['video'] !!}';
+    const videoUrl = @json($product['video']);
     const videoId = (function(url) {
       try {
         const parsed = new URL(url);

@@ -12,11 +12,11 @@
 
 <div align="center">
   <a href="https://beikeshop.com/" target="_blank"><img src="https://img.shields.io/badge/BeikeShop-%23FF6F30" alt="logo"></a>
-  <a href="https://www.php.net/" target="_blank"><img src="https://img.shields.io/badge/PHP-8.2%2B-%234F5B93?logoColor=%234F5B93&labelColor=%234F5B93" alt="logo"></a>
+  <a href="https://www.php.net/" target="_blank"><img src="https://img.shields.io/badge/PHP-8.4-%234F5B93?logoColor=%234F5B93&labelColor=%234F5B93" alt="logo"></a>
   <a href="https://laravel.com/" target="_blank"><img src="https://img.shields.io/badge/-Laravel%2012-%23FF2D20?logo=laravel&logoColor=%23fff&labelColor=%23FF7467" alt="logo"></a>
 </div>
 <p align="center">
-  <a href="https://beikeshop.com/download" target="_blank"><img src="https://img.shields.io/badge/release-v2.0-%234B79B6?labelColor=%234B79B6" alt="logo"></a>
+  <a href="https://beikeshop.com/download" target="_blank"><img src="https://img.shields.io/badge/release-v3.0-%234B79B6?labelColor=%234B79B6" alt="logo"></a>
   <a href="https://beikeshop.com/demo" target="_blank"><img src="https://img.shields.io/badge/Demo-available-%2363B95C?labelColor=%23959494" alt="logo"></a>
   <a href="https://beikeshop.com/download" target="_blank"><img src="https://img.shields.io/badge/Downloads-163k-%23ED9017?logoColor=%23fff&labelColor=%23c57e37" alt="logo"></a>
 </p>
@@ -43,7 +43,7 @@ Engineered for seamless secondary development, BeikeShop follows a **modular, ev
 
 ## Tech Stack
 
-- **Language**: PHP 8.2+
+- **Language**: PHP 8.4
 - **Framework**: Laravel 12
 - **Frontend**: Blade Templates, Vue.js
 - **Architecture**: MVC, Modular, Event-driven
@@ -176,7 +176,7 @@ Detailed guide: [https://docs.beikeshop.com/en/install/docker.html](https://docs
 
 - **OS**: Ubuntu 22+ / CentOS 8.5
 
-- **PHP**: 8.2+
+- **PHP**: 8.4
 
 - **Database**: MySQL 5.7+
 

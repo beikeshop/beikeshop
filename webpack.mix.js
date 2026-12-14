@@ -52,6 +52,10 @@ mix.js(`plugins/${themeFileName}/Resources/beike/shop/${themeCode}/js/app.js`, `
 });
 */
 
+// AI Agent Widget
+mix.sass('resources/beike/admin/css/ai-agent-widget.scss', 'public/build/beike/admin/css/ai-agent-widget.css');
+mix.js('resources/beike/admin/js/ai/ai-agent-widget.js', 'public/build/beike/admin/js/ai-agent-widget.js');
+
 if (mix.inProduction()) {
-  mix.version();
+  mix.version(['public/build/beike/admin/js/ai-agent-widget.js', 'public/build/beike/admin/css/ai-agent-widget.css']);
 }

@@ -12,6 +12,7 @@
 
 namespace Beike\AdminAPI\Controllers;
 
+use Beike\Admin\Http\Requests\BrandRequest;
 use Beike\Models\Brand;
 use Beike\Repositories\BrandRepo;
 use Illuminate\Http\JsonResponse;
@@ -52,18 +53,22 @@ class BrandController
      * @param Request $request
      * @return JsonResponse
      */
-    public function store(Request $request): JsonResponse
+    public function store(BrandRequest $request): JsonResponse
     {
-        $requestData = $request->all();
-        $data        = [
-            'request_data' => $requestData,
-        ];
+        try {
+            $requestData = $request->all();
+            $data        = [
+                'request_data' => $requestData,
+            ];
 
-        hook_action('admin_api.brand.store.before', $data);
-        $brand = BrandRepo::create($requestData);
-        hook_action('admin_api.brand.store.after', ['brand' => $brand, 'request_data' => $requestData]);
+            hook_action('admin_api.brand.store.before', $data);
+            $brand = BrandRepo::create($requestData);
+            hook_action('admin_api.brand.store.after', ['brand' => $brand, 'request_data' => $requestData]);
 
-        return json_success(trans('common.created_success'), $brand);
+            return json_success(trans('common.created_success'), $brand);
+        } catch (\Exception $e) {
+            return json_fail($e->getMessage());
+        }
     }
 
     /**
@@ -72,18 +77,22 @@ class BrandController
      * @return JsonResponse
      * @throws \Exception
      */
-    public function update(Request $request, Brand $brand): JsonResponse
+    public function update(BrandRequest $request, Brand $brand): JsonResponse
     {
-        $requestData = $request->all();
-        $data        = [
-            'brand_id'     => $brand,
-            'request_data' => $requestData,
-        ];
-        hook_action('admin_api.brand.update.before', $data);
-        $brand = BrandRepo::update($brand, $requestData);
-        hook_action('admin_api.brand.update.after', $data);
+        try {
+            $requestData = $request->all();
+            $data        = [
+                'brand_id'     => $brand,
+                'request_data' => $requestData,
+            ];
+            hook_action('admin_api.brand.update.before', $data);
+            $brand = BrandRepo::update($brand, $requestData);
+            hook_action('admin_api.brand.update.after', $data);
 
-        return json_success(trans('common.updated_success'), $brand);
+            return json_success(trans('common.updated_success'), $brand);
+        } catch (\Exception $e) {
+            return json_fail($e->getMessage());
+        }
     }
 
     /**

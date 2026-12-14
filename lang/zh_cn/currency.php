@@ -23,4 +23,5 @@ return [
     'latest_value'   => '最新汇率值',
 
     'error_value'   => '汇率值必填，且默认货币必须为1',
+    'error_code'    => '编码已存在。',
 ];

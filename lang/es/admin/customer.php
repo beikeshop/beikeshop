@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => 'No se puede eliminar la cuenta raíz',
     'error_email'            => 'Ingrese el formato de correo electrónico correcto',
+    'user_agent'         => 'User-Agent (identificador del navegador)',
     'confirm_delete_address' => '¿Está seguro de que desea eliminar la dirección?',
 ];

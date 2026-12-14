@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Perlu ditinjau ulang oleh admin untuk login',
     'third_party_logins'      => 'Login Pihak Ketiga',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email sudah digunakan, silakan gunakan alamat email yang lain',
     'email_address_deleted'   => 'email sudah ditempati, silakan gunakan yang lain untuk mendaftar',
 ];

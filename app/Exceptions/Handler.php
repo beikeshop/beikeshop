@@ -129,6 +129,14 @@ class Handler extends ExceptionHandler
                 ], 403);
             }
 
+            // 处理未认证异常
+            if ($exception instanceof AuthenticationException) {
+                return response()->json([
+                    'code'    => 401,
+                    'message' => $exception->getMessage() ?: trans('admin/common.unauthenticated'),
+                ], 401);
+            }
+
             // 处理表单验证异常
             if ($exception instanceof ValidationException) {
                 return response()->json([

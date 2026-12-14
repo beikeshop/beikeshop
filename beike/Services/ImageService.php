@@ -13,8 +13,9 @@
 namespace Beike\Services;
 
 use Illuminate\Support\Str;
-use Intervention\Image\Exception\NotReadableException;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Exceptions\DecoderException;
+use Intervention\Image\ImageManager;
 
 class ImageService
 {
@@ -82,14 +83,13 @@ class ImageService
             if (! is_file($newImagePath) || (filemtime($this->imagePath) > filemtime($newImagePath))) {
                 ini_set('memory_limit', '-1');
                 create_directories(dirname($newImage));
-                $img = Image::make($this->imagePath);
 
-                $img->resize($width, $height, function ($constraint) {
-                    $constraint->aspectRatio();
-                });
+                $manager = new ImageManager(new Driver());
+                $img     = $manager->read($this->imagePath);
+                $img->scaleDown($width, $height);
 
-                $canvas = Image::canvas($width, $height);
-                $canvas->insert($img, 'center');
+                $canvas = $manager->create($width, $height);
+                $canvas->place($img, 'center');
                 $canvas->save($newImagePath);
             }
 
@@ -101,9 +101,70 @@ class ImageService
             $newImage = $data['newImage'];
 
             return asset($newImage);
-        } catch (NotReadableException $e) {
+        } catch (DecoderException $e) {
             return $this->originUrl();
         }
+    }
+
+    /**
+     * 生成并缓存等比缩放图片，返回浏览器可选择的宽度候选。
+     */
+    public function responsiveSrcset(): string
+    {
+        $extension = strtolower(pathinfo($this->imagePath, PATHINFO_EXTENSION));
+        if (! in_array($extension, ['jpg', 'jpeg', 'png', 'webp']) || ! is_file($this->imagePath)) {
+            return '';
+        }
+
+        $size = @getimagesize($this->imagePath);
+        if (! $size) {
+            return '';
+        }
+
+        // Animated WebP must keep its original frames.
+        // VP8X flags record animation without reading the entire image.
+        $header = $extension == 'webp' ? file_get_contents($this->imagePath, false, null, 0, 21) : '';
+        if (strlen($header) == 21 && substr($header, 12, 4) == 'VP8X' && (ord($header[20]) & 2)) {
+            return '';
+        }
+
+        $widths   = array_filter([480, 768, 1024, 1440, 1920], fn ($width) => $width < $size[0]);
+        $sources  = [];
+        $image    = null;
+        $modified = filemtime($this->imagePath);
+        // srcset uses whitespace and commas as separators, including inside filenames.
+        $encodeUrl = fn (string $url) => str_replace([' ', "\t", "\n", "\r", "\f", ','], ['%20', '%09', '%0A', '%0D', '%0C', '%2C'], $url);
+
+        try {
+            foreach ($widths as $width) {
+                $path   = 'cache/' . ltrim(pathinfo($this->image, PATHINFO_DIRNAME), '/') . '/' . pathinfo($this->image, PATHINFO_FILENAME) . '-width-' . $width . '.' . $extension;
+                $target = public_path($path);
+                if (! is_file($target) || filemtime($target) < $modified) {
+                    $image ??= (new ImageManager(new Driver))->read($this->imagePath);
+                    create_directories(dirname($path));
+                    $temporary = tempnam(dirname($target), 'responsive-');
+
+                    try {
+                        (clone $image)->scaleDown(width: $width)->encodeByExtension($extension)->save($temporary);
+                        chmod($temporary, 0644);
+                        rename($temporary, $target);
+                    } finally {
+                        if (is_file($temporary)) {
+                            unlink($temporary);
+                        }
+                    }
+                }
+                $sources[] = $encodeUrl(asset($path)) . '?v=' . $modified . ' ' . $width . 'w';
+            }
+        } catch (\Throwable $e) {
+            report($e);
+
+            return '';
+        }
+
+        $sources[] = $encodeUrl($this->originUrl()) . ' ' . $size[0] . 'w';
+
+        return implode(', ', $sources);
     }
 
     /**

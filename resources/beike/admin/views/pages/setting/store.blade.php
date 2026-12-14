@@ -88,6 +88,10 @@
           <div class="help-text font-size-12 lh-base">{{ __('admin/setting.hot_keywords_tips') }}</div>
         </x-admin-form-input-locale>
 
+        <x-admin-form-switch name="captcha_registration" title="{{ __('admin/setting.captcha_registration') }}" value="{{ old('captcha_registration', system_setting('base.captcha_registration', '1')) }}">
+          <div class="help-text font-size-12 lh-base">{{ __('admin/setting.captcha_registration_tips') }}</div>
+        </x-admin-form-switch>
+
         @hook('admin.setting.store.after')
 
         <x-admin::form.row title="">

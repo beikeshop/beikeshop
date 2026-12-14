@@ -109,6 +109,9 @@
         <el-form-item label="{{ __('admin/rma.remarks') }}">
           <textarea class="form-control w-max-500" v-model="form.comment"></textarea>
         </el-form-item>
+        <el-form-item label="{{ __('admin/rma.notify') }}">
+          <el-checkbox :true-label="1" :false-label="0" v-model="form.notify"></el-checkbox>
+        </el-form-item>
         @hook('admin.rmas.info.status.form.after')
         <el-form-item>
           <el-button type="primary" @click="submitForm('form')">{{ __('admin/rma.update_status') }}</el-button>
@@ -159,7 +162,7 @@
         rma: @json($rma ?? []),
         form: {
           status: "",
-          notify: false,
+          notify: 1,
           comment: '',
         },
 
@@ -207,4 +210,3 @@
     @hook('admin.rmas.info.script.after')
   </script>
 @endpush
-

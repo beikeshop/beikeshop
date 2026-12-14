@@ -13,6 +13,7 @@
 return [
     'name'           => '姓名',
     'email'          => 'Email',
+'ip'              => '注册IP',
     'from'           => '注册来源',
     'customer_group' => '客户组',
     'pending'        => '待审核',

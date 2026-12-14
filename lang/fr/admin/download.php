@@ -12,10 +12,13 @@ return [
     'oss_download_empty_file'       => 'Le contenu du fichier téléchargé depuis OSS est vide',
     'oss_download_request_failed'   => 'Demande de téléchargement OSS échouée',
     'oss_download_exception'        => 'Exception de téléchargement OSS',
+    'invalid_download_source'       => 'Source de téléchargement invalide : :source',
+    'operation_failed'              => 'Échec du téléchargement du plugin (:operation)',
 
     // ZIP file validation errors
     'file_too_short'     => 'Le contenu du fichier est trop court, ce n\'est pas un fichier ZIP valide',
     'invalid_zip_format' => 'Le fichier téléchargé n\'est pas un format ZIP valide',
+    'invalid_file_type'  => 'Type de fichier invalide : :mime_type',
     'file_too_large'     => 'Le fichier du plugin est trop volumineux, dépasse la limite de :sizeMB',
     'file_too_small'     => 'Le fichier du plugin est trop petit, peut être corrompu',
 
@@ -28,6 +31,8 @@ return [
     'rename_plugin_dir_failed'      => 'Échec du renommage du répertoire du plugin',
     'create_plugin_dir_failed'      => 'Échec de la création du répertoire du plugin : :path',
     'cannot_open_zip_or_not_exists' => 'Impossible d\'ouvrir le fichier ZIP ou le fichier n\'existe pas !',
+    'dangerous_file_detected'       => 'Fichier dangereux détecté : :file',
+    'path_traversal_detected'       => 'Traversée de chemin détectée : :file',
 
     // Validation related errors
     'invalid_plugin_code'              => 'Format de code de plugin invalide',

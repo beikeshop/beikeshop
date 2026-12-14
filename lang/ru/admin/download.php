@@ -12,10 +12,13 @@ return [
     'oss_download_empty_file'       => 'Содержимое файла, загруженного из OSS, пустое',
     'oss_download_request_failed'   => 'Запрос загрузки OSS не удался',
     'oss_download_exception'        => 'Исключение загрузки OSS',
+    'invalid_download_source'       => 'Недопустимый источник загрузки: :source',
+    'operation_failed'              => 'Не удалось выполнить загрузку плагина (:operation)',
 
     // ZIP file validation errors
     'file_too_short'     => 'Содержимое файла слишком короткое, это не действительный ZIP файл',
     'invalid_zip_format' => 'Загруженный файл не является действительным ZIP форматом',
+    'invalid_file_type'  => 'Недопустимый тип файла: :mime_type',
     'file_too_large'     => 'Файл плагина слишком большой, превышает лимит :sizeMB',
     'file_too_small'     => 'Файл плагина слишком маленький, возможно поврежден',
 
@@ -28,6 +31,8 @@ return [
     'rename_plugin_dir_failed'      => 'Не удалось переименовать директорию плагина',
     'create_plugin_dir_failed'      => 'Не удалось создать директорию плагина: :path',
     'cannot_open_zip_or_not_exists' => 'Не удается открыть ZIP файл или файл не существует!',
+    'dangerous_file_detected'       => 'Обнаружен опасный файл: :file',
+    'path_traversal_detected'       => 'Обнаружен обход пути: :file',
 
     // Validation related errors
     'invalid_plugin_code'              => 'Неверный формат кода плагина',

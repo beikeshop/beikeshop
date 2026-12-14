@@ -103,5 +103,5 @@ return [
     'save_success'                   => 'Save success',
     'save_failed'                    => 'Save failed',
     'token_verify_failed'            => 'Developer token verification failed, not saved',
-    'copy_token_hint'                => 'Please copy the developer token from the official website personal center and paste it here',
+    'copy_token_hint'                => 'Please copy the developer token from the official website and paste it here',
 ];

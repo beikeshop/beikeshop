@@ -50,7 +50,10 @@ class ShopServiceProvider extends ServiceProvider
             $this->loadRoutesFrom($apiRoute);
         }
 
-        load_settings();
+        // 测试环境下不加载设置，避免数据库表不存在的问题
+        if (! $this->app->runningInConsole() && env('APP_ENV') !== 'testing') {
+            load_settings();
+        }
 
         $this->registerGuard();
         $this->loadMailConfig();

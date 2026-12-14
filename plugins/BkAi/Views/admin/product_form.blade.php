@@ -90,7 +90,7 @@
     });
 
     function openBkAi(type, locale = '') {
-      const lang = $('html').attr('lang');
+      const lang = @json(system_setting('base.locale') ?? 'zh_cn');
       const base = document.querySelector('base').href;
       const name = $(`input[name="descriptions[${lang}][name]"]`).val();
       if (!name) {

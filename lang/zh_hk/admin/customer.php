@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => '不能刪除Root賬戶',
     'error_email'            => '請輸入正確郵箱格式',
+    'user_agent'         => 'User-Agent (瀏覽器標識)',
     'confirm_delete_address' => '確定要刪除地址嗎？ ',
 ];

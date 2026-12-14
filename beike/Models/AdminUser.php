@@ -17,6 +17,14 @@ class AdminUser extends AuthUser
 
     protected $fillable = ['name', 'email', 'locale', 'password', 'active'];
 
+    /**
+     * 指定模型的工厂类
+     */
+    public static function newFactory()
+    {
+        return \Database\Factories\AdminUserFactory::new();
+    }
+
     public function tokens(): HasMany
     {
         return $this->hasMany(AdminUserToken::class);
@@ -32,9 +40,21 @@ class AdminUser extends AuthUser
         }
     }
 
-    public function getIsRootAttribute()
+    public function getIsRootAttribute(): bool
     {
-        return $this->id == 1;
+        $primaryRootId = (int) system_setting('base.root_admin_user_id', 1);
+        if ((int) $this->id === $primaryRootId) {
+            return true;
+        }
+
+        $extraRootIds = trim((string) system_setting('base.root_admin_user_ids', ''));
+        if ($extraRootIds === '') {
+            return false;
+        }
+
+        $ids = array_filter(array_map('intval', explode(',', $extraRootIds)));
+
+        return in_array((int) $this->id, $ids, true);
     }
 
     /**

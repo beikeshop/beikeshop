@@ -55,6 +55,8 @@ return [
     'language'                         => 'Language',
     'zone'                             => 'Zone',
     'country'                          => 'Country/Region',
+    'continent'                        => 'Continents',
+    'continents_index'                 => 'Continents',
     'file_manager'                     => 'File Manager',
     'access_frontend'                  => 'Frontend',
     'copyright_buy'                    => 'Copyright Buy',
@@ -147,5 +149,7 @@ return [
         'checkout'             => 'Checkout Settings',
         'picture'              => 'Picture Settings',
         'mail'                 => 'Mail Settings',
+        'ai'                   => 'AI Settings',
+        'mcp_api_key'          => 'MCP API Key',
     ],
 ];

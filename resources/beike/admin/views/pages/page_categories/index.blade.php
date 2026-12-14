@@ -22,6 +22,7 @@
           <tr>
             <th>ID</th>
             <th>{{ __('common.title') }}</th>
+            <th>{{ __('admin/category.parent_category') }}</th>
             <th>{{ __('common.status') }}</th>
             <th>{{ __('common.created_at') }}</th>
             <th>{{ __('common.updated_at') }}</th>
@@ -35,6 +36,9 @@
             <td>{{ $item['id'] }}</td>
             <td>
               <div title="{{ $item['title'] ?? '' }}">{{ $item['title_format'] ?? '' }}</div>
+            </td>
+            <td>
+              {{ $item['parent_title'] ?: '-' }}
             </td>
             <td class="{{ $item['active'] ? 'text-success' : 'text-secondary' }}">
               {{ $item['active'] ? __('common.enable') : __('common.disable') }}

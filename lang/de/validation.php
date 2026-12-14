@@ -117,6 +117,7 @@ return [
     'uploaded'             => ':attribute konnte nicht hochgeladen werden.',
     'url'                  => ':attribute muss eine URL sein.',
     'uuid'                 => ':attribute muss ein UUID sein.',
+    'captcha'              => ':attribute ist falsch.',
     'attributes'           => [
         'address'                  => 'Adresse',
         'age'                      => 'Alter',

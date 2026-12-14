@@ -56,6 +56,8 @@ return [
     'language'                     => '语言管理',
     'zone'                         => '省份管理',
     'country'                      => '国家/地区管理',
+    'continent'                    => '大洲管理',
+    'continents_index'             => '大洲管理',
     'file_manager'                 => '文件管理器',
     'access_frontend'              => '访问前台',
     'copyright_buy'                => '版权购买',
@@ -146,5 +148,7 @@ return [
         'checkout'             => '结账设置',
         'picture'              => '图片设置',
         'mail'                 => '邮件设置',
+        'ai'                   => 'AI 设置',
+        'mcp_api_key'          => 'MCP API 密钥',
     ],
 ];

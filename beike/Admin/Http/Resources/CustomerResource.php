@@ -24,6 +24,8 @@ class CustomerResource extends JsonResource
             'created_at'          => time_format($this->created_at),
             'avatar'              => image_resize($this->avatar),
             'from'                => $this->from,
+            'ip'                  => $this->ip,
+            'user_agent'          => $this->user_agent,
             'customer_group_name' => $this->customerGroup->description->name ?? '',
             'edit'                => admin_route('customers.edit', $this->id),
             'delete'              => admin_route('customers.destroy', $this->id),

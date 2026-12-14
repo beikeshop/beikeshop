@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Requiere la aprobación del administrador de back-office antes de iniciar sesión',
     'third_party_logins'      => 'vale la pena mencionar',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email ya está en uso. Por favor, utilice otra dirección de correo electrónico',
     'email_address_deleted'   => 'El correo electrónico ya está ocupado, utilice otro para registrarse',
 ];

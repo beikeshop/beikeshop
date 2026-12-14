@@ -25,7 +25,14 @@ use Beike\Shop\Http\Controllers\PageCategoryController;
 use Beike\Shop\Http\Controllers\PageController;
 use Beike\Shop\Http\Controllers\PluginController;
 use Beike\Shop\Http\Controllers\ProductController;
+use Beike\Shop\Http\Controllers\Ucp\Mcp\McpDiscoveryController;
+use Beike\Shop\Http\Controllers\Ucp\Mcp\McpToolController;
+use Beike\Shop\Http\Controllers\Ucp\OAuthTokenController;
+use Beike\Shop\Http\Controllers\Ucp\UcpCatalogController;
+use Beike\Shop\Http\Controllers\Ucp\UcpDiscoveryController;
+use Beike\Shop\Http\Controllers\Ucp\UcpSchemaController;
 use Beike\Shop\Http\Controllers\ZoneController;
+use Beike\Shop\Http\Middleware\VerifyUcpAccessToken;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('/')
@@ -74,6 +81,22 @@ Route::prefix('/')
 
         Route::get('plugin/{code}/{path}', [PluginController::class, 'asset'])->where('path', '(.*)')->name('plugin.asset');
         Route::get('user_country', [GeoIpController::class, 'getUserCountry'])->name('user-country');
+
+        Route::get('/.well-known/ucp', [UcpDiscoveryController::class, 'show']);
+        Route::get('/.well-known/mcp.json', [McpDiscoveryController::class, 'show']);
+        Route::post('/oauth/token', [OAuthTokenController::class, 'issue']);
+        Route::get('/ucp/schema/catalog.json', [UcpSchemaController::class, 'catalog']);
+
+        Route::prefix('/ucp/catalog')->middleware([VerifyUcpAccessToken::class])->group(function () {
+            Route::post('/search', [UcpCatalogController::class, 'search']);
+            Route::post('/product', [UcpCatalogController::class, 'product']);
+            Route::post('/lookup', [UcpCatalogController::class, 'lookup']);
+        });
+
+        Route::prefix('/mcp')->middleware([VerifyUcpAccessToken::class])->group(function () {
+            Route::get('/tools', [McpToolController::class, 'tools']);
+            Route::post('/tools/call', [McpToolController::class, 'call']);
+        });
 
         Route::middleware('checkout_auth:' . Customer::AUTH_GUARD)
             ->group(function () {

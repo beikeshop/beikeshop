@@ -55,7 +55,12 @@ class AdminServiceProvider extends ServiceProvider
 
         $this->loadCommands();
         $this->publishResources();
-        load_settings();
+
+        // 测试环境下不加载设置，避免数据库表不存在的问题
+        if (! $this->app->runningInConsole() && env('APP_ENV') !== 'testing') {
+            load_settings();
+        }
+
         $this->loadRoutesFrom(__DIR__ . '/../Routes/admin.php');
         $this->registerGuard();
 

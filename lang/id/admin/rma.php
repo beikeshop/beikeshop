@@ -29,4 +29,5 @@ return [
     'sale_price'        => 'Dijual dengan harga',
     'service_type'      => 'jenis layanan',
     'update_status'     => 'Perbarui Status',
+    'notify'            => 'Memberitahu pelanggan',
 ];

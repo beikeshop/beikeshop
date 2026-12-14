@@ -13,16 +13,18 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('customer_socials', function (Blueprint $table) {
-            $table->id();
-            $table->integer('customer_id');
-            $table->string('provider');
-            $table->string('user_id');
-            $table->string('union_id');
-            $table->text('access_token');
-            $table->text('extra');
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('customer_socials')) {
+            Schema::create('customer_socials', function (Blueprint $table) {
+                $table->id();
+                $table->integer('customer_id');
+                $table->string('provider');
+                $table->string('user_id');
+                $table->string('union_id');
+                $table->text('access_token');
+                $table->text('extra');
+                $table->timestamps();
+            });
+        }
     }
 
     /**

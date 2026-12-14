@@ -52,7 +52,7 @@ class PageCategoryRepo
      */
     public static function getBuilder(array $filters = []): Builder
     {
-        $builder = PageCategory::query()->with('description');
+        $builder = PageCategory::query()->with(['description', 'parent.description']);
 
         $name = $filters['name'] ?? '';
         if ($name) {

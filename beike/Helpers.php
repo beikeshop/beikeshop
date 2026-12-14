@@ -201,7 +201,7 @@ function type_label($type, $value, array $texts = []): string
  */
 function handle_link($link): array
 {
-    $type  = $link['type']  ?? '';
+    $type  = $link['type']   ?? '';
     $value = $link['value'] ?? '';
     $texts = $link['text']  ?? [];
 
@@ -333,19 +333,25 @@ function locales(): array
  */
 function locale(): string
 {
+    $fallback = (string) (system_setting('base.locale') ?: 'en');
+
     if (is_admin()) {
         $locales    = collect(locales())->pluck('code');
-        $userLocale = current_user()->locale ?? 'en';
+        $userLocale = (string) (current_user()->locale ?? $fallback);
 
-        return ($locales->contains($userLocale)) ? $userLocale : system_setting('base.locale', 'en');
+        return ($locales->contains($userLocale)) ? $userLocale : $fallback;
     }
 
     $registerLocale = registry('locale');
-    if ($registerLocale) {
+    if (is_string($registerLocale) && $registerLocale !== '') {
         return $registerLocale;
     }
 
-    return Session::get('locale') ?? system_setting('base.locale');
+    $sessionLocale = Session::get('locale');
+
+    return is_string($sessionLocale) && $sessionLocale !== ''
+        ? $sessionLocale
+        : $fallback;
 }
 
 /**
@@ -509,6 +515,53 @@ function image_origin($image)
     }
 
     return (new \Beike\Services\ImageService($image))->originUrl();
+}
+
+/**
+ * 装修图片的等比缩放候选，远程资源保持原样。
+ */
+function image_srcset($image): string
+{
+    if (! is_string($image) || ! $image || Str::startsWith($image, ['http://', 'https://', '//', 'data:'])) {
+        return '';
+    }
+
+    return (new \Beike\Services\ImageService($image))->responsiveSrcset();
+}
+
+/**
+ * 按装修容器与列数估算图片显示宽度（间距留给浏览器安全余量）。
+ */
+function design_image_sizes(string $moduleSize, int $columns = 1, int $mobileColumns = 1, int $breakpoint = 768): string
+{
+    $sizes = ['(max-width: ' . ($breakpoint - 1) . 'px) ' . (100 / $mobileColumns) . 'vw'];
+    if ($moduleSize == 'container') {
+        foreach ([1400 => 1320, 1200 => 1140, 992 => 960, 768 => 720, 576 => 540] as $minWidth => $width) {
+            if ($minWidth >= $breakpoint) {
+                $sizes[] = '(min-width: ' . $minWidth . 'px) ' . ($width / $columns) . 'px';
+            }
+        }
+    }
+    $sizes[] = (100 / $columns) . 'vw';
+
+    return implode(', ', $sizes);
+}
+
+/**
+ * 背景式幻灯片按 cover 后的完整图片宽度选图，避免窄屏裁切时模糊。
+ */
+function design_image_cover_sizes(string $imagePath): string
+{
+    $size = @getimagesize(public_path($imagePath));
+    if (! $size) {
+        return '100vw';
+    }
+
+    $ratio = $size[0] / $size[1];
+
+    return '(min-width: 1200px) max(100vw, ' . ceil(700 * $ratio) . 'px), '
+        . '(min-width: 768px) max(100vw, ' . ceil(600 * $ratio) . 'px), '
+        . 'max(100vw, ' . ceil(330 * $ratio) . 'px)';
 }
 
 /**

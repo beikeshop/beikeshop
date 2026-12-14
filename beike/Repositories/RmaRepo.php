@@ -82,9 +82,14 @@ class RmaRepo
         if (! $rma instanceof Rma) {
             $rma = self::find($rma);
         }
+        $fromStatus = $rma->status;
         $rma->histories()->create($data);
         $rma->status = $data['status'];
         $rma->saveOrFail();
+        $notify = ! empty($data['notify']);
+        if ($notify && $fromStatus !== $rma->status) {
+            $rma->notifyUpdateRma((string) $fromStatus);
+        }
 
         return $rma;
     }

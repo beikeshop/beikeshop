@@ -232,7 +232,7 @@ class SendCloudTransport extends AbstractTransport
     protected function handleResponse(array $response): void
     {
         if (! isset($response['result']) || ! $response['result']) {
-            $message    = $response['message']    ?? __('mail.sendcloud_api_call_failed');
+            $message    = $response['message']       ?? __('mail.sendcloud_api_call_failed');
             $statusCode = $response['statusCode'] ?? 500;
 
             throw new \Exception(__('mail.sendcloud_api_error', ['status_code' => $statusCode, 'message' => $message]));

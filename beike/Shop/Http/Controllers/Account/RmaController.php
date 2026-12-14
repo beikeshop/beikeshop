@@ -86,8 +86,17 @@ class RmaController extends Controller
             $rma->update([
                 'express_com' => $express_com,
                 'express_no'  => $express_no,
-                'status'      => 'shipped',
             ]);
+
+            RmaRepo::addHistory($rma, [
+                'status'  => 'shipped',
+                'notify'  => 0,
+                'comment' => trans('mail.rma_customer_shipped_comment', [
+                    'express_com' => $express_com,
+                    'express_no'  => $express_no,
+                ]),
+            ]);
+            $rma->notifyAlertShippedRma();
 
             return response()->json(['success' => true, 'message' => trans('common.update_success')]);
         } catch (\Exception $e) {

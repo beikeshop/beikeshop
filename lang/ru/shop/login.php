@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'Вход только после проверки администратора',
     'third_party_logins'      => 'Стоит отметить',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email уже используется, пожалуйста, смените адрес электронной почты',
     'email_address_deleted'   => 'Электронная почта уже занята, пожалуйста, используйте другую для регистрации',
 ];

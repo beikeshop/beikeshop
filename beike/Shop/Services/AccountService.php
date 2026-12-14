@@ -39,6 +39,8 @@ class AccountService
         }
         $data['avatar'] = $data['avatar'] ?? '';
         $data['active'] = 1;
+        $data['ip']          = $data['ip'] ?? '';
+        $data['user_agent']  = $data['user_agent'] ?? '';
 
         if ($customerApproved) {
             $data['status'] = 'pending';

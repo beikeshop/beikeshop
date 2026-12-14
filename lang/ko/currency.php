@@ -22,4 +22,5 @@ return [
     'symbol_right'   => '오른쪽 기호',
     'thousand_point' => ',',
     'value'          => '환율값',
+    'error_code'     => '통화 코드가 이미 존재합니다.',
 ];

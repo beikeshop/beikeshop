@@ -28,7 +28,8 @@ class LoginController extends Controller
             return redirect(shop_route('account.index'));
         }
         $loginData = [
-            'social_buttons' => hook_filter('login.social.buttons', []),
+            'social_buttons'       => hook_filter('login.social.buttons', []),
+            'captcha_registration' => system_setting('base.captcha_registration', '1'),
         ];
 
         return view('account/login', $loginData);

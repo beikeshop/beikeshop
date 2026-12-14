@@ -20,12 +20,15 @@ use Beike\Models\ProductCategory;
 use Beike\Models\ProductDescription;
 use Beike\Models\ProductRelation;
 use Beike\Models\ProductSku;
+use Beike\Services\StateMachineService;
 use Beike\Shop\Http\Resources\ProductSimple;
+use Carbon\Carbon;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\HigherOrderBuilderProxy;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class ProductRepo
 {
@@ -44,7 +47,7 @@ class ProductRepo
         if (is_int($product)) {
             $product = Product::query()->findOrFail($product);
         }
-        $product->load('description', 'skus', 'masterSku', 'brand', 'relations');
+        $product->load('description', 'descriptions', 'skus', 'masterSku', 'brand', 'relations', 'categories.descriptions');
 
         hook_filter('repo.product.get_detail', $product);
 
@@ -63,9 +66,11 @@ class ProductRepo
     {
         $builder = static::getBuilder(array_merge(['category_id' => $categoryId, 'active' => 1], $filterData));
 
-        return $builder->with('inCurrentWishlist')
-            ->paginate($filterData['per_page'] ?? perPage())
-            ->withQueryString();
+        if (current_customer()) {
+            $builder->with('inCurrentWishlist');
+        }
+
+        return $builder->paginate($filterData['per_page'] ?? perPage())->withQueryString();
     }
 
     /**
@@ -76,11 +81,33 @@ class ProductRepo
      */
     public static function getProductsByIds($productIds): AnonymousResourceCollection
     {
+        return self::getProductsByIdsWithRelations($productIds);
+    }
+
+    /**
+     * 通过商品ID获取商品卡片所需的轻量数据
+     * @param $productIds
+     * @return AnonymousResourceCollection
+     * @throws \Exception
+     */
+    public static function getSimpleProductsByIds($productIds): AnonymousResourceCollection
+    {
+        return self::getProductsByIdsWithRelations($productIds, ['description', 'masterSku']);
+    }
+
+    private static function getProductsByIdsWithRelations($productIds, ?array $relations = null): AnonymousResourceCollection
+    {
         if (! $productIds) {
             return ProductSimple::collection(new Collection);
         }
-        $builder  = static::getBuilder(['product_ids' => $productIds, 'active' => 1])->whereHas('masterSku');
-        $products = $builder->with('inCurrentWishlist')->get();
+        $builder = static::getBuilder(['product_ids' => $productIds, 'active' => 1])->whereHas('masterSku');
+        if ($relations !== null) {
+            $builder->withOnly($relations);
+        }
+        if (current_customer()) {
+            $builder->with('inCurrentWishlist');
+        }
+        $products = $builder->get();
 
         return ProductSimple::collection($products);
     }
@@ -94,8 +121,11 @@ class ProductRepo
      */
     public static function getBuilder(array $filters = []): Builder
     {
-        $driver = getDBDriver();
+        $driver            = getDBDriver();
         $likeOperator      = self::getLikeOperator();
+        $salesStart        = $filters['sales_start'] ?? null;
+        $salesEnd          = $filters['sales_end']   ?? null;
+        $hasSalesDateRange = ! empty($salesStart) || ! empty($salesEnd);
 
         $builder = Product::query()->with(['description', 'skus', 'masterSku', 'attributes', 'brand']);
 
@@ -105,6 +135,32 @@ class ProductRepo
         });
 
         $builder->select(['products.*', 'pd.name', 'pd.content', 'pd.meta_title', 'pd.meta_description', 'pd.meta_keywords', 'pd.name']);
+
+        if ($hasSalesDateRange) {
+            $startDate = $salesStart ? Carbon::parse($salesStart)->startOfDay() : null;
+            $endDate   = $salesEnd ? Carbon::parse($salesEnd)->endOfDay() : null;
+
+            $builder->selectSub(function ($query) use ($startDate, $endDate) {
+                $query->from('order_products')
+                    ->join('orders', function ($join) use ($startDate, $endDate) {
+                        $join->on('orders.id', '=', 'order_products.order_id')
+                            ->whereIn('orders.status', StateMachineService::getValidStatuses())
+                            ->whereNull('orders.deleted_at');
+
+                        if ($startDate) {
+                            $join->where('orders.created_at', '>=', $startDate);
+                        }
+
+                        if ($endDate) {
+                            $join->where('orders.created_at', '<=', $endDate);
+                        }
+                    })
+                    ->whereColumn('order_products.product_id', 'products.id')
+                    ->selectRaw('COALESCE(SUM(order_products.quantity), 0)');
+            }, 'sales_count');
+        } else {
+            $builder->addSelect(DB::raw('products.sales as sales_count'));
+        }
 
         if (isset($filters['category_id'])) {
             $builder->whereHas('categories', function ($query) use ($filters) {
@@ -246,11 +302,13 @@ class ProductRepo
             });
         }
 
-        if (in_array($sort, ['created_at', 'updated_at', 'sales', 'position'])) {
+        if ($sort === 'sales') {
+            $sort = $hasSalesDateRange ? 'sales_count' : 'products.sales';
+        } elseif (in_array($sort, ['created_at', 'updated_at', 'position'])) {
             $sort = 'products.' . $sort;
         }
 
-        if (in_array($sort, ['products.created_at', 'products.updated_at', 'products.sales', 'pd.name', 'products.position', 'product_skus.price'])) {
+        if (in_array($sort, ['products.created_at', 'products.updated_at', 'products.sales', 'sales_count', 'pd.name', 'products.position', 'product_skus.price'])) {
             $builder->orderBy($sort, $order);
 
             if ($sort === 'products.position') {
@@ -287,7 +345,8 @@ class ProductRepo
             ->leftJoin('product_attributes as pa', 'pa.product_id', 'products.id')
             ->whereNotNull('pa.attribute_id')
             ->distinct()
-            ->reorder('pa.attribute_id');
+            ->reorder('pa.attribute_id')
+            ->orderBy('pa.attribute_value_id');
 
         if ($attributesIds = system_setting('base.multi_filter', [])['attribute'] ?? []) {
             $builder->whereIn('pa.attribute_id', $attributesIds);
@@ -360,7 +419,10 @@ class ProductRepo
 
     public static function list($data = [])
     {
-        return static::getBuilder($data)->paginate($data['per_page'] ?? 20);
+        $perPage = (int) ($data['per_page'] ?? 20);
+        $page    = max(1, (int) ($data['page'] ?? 1));
+
+        return static::getBuilder($data)->paginate($perPage, ['*'], 'page', $page);
     }
 
     public static function autocomplete($name, $limit = 50)

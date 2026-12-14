@@ -178,6 +178,7 @@ return [
         /*
          * Package Service Providers...
          */
+        Mews\Captcha\CaptchaServiceProvider::class,
 
         /*
          * Application Service Providers...
@@ -197,6 +198,7 @@ return [
         Beike\AdminAPI\Providers\AdminAPIServiceProvider::class,
         Beike\Hook\HookServiceProvider::class,
         Beike\Facades\BeikeHttp\BeikeHttpServiceProvider::class,
+        Beike\Ai\Providers\AiServiceProvider::class,
     ],
 
     /*
@@ -220,6 +222,7 @@ return [
         'Broadcast'    => Illuminate\Support\Facades\Broadcast::class,
         'Bus'          => Illuminate\Support\Facades\Bus::class,
         'Cache'        => Illuminate\Support\Facades\Cache::class,
+        'Captcha'      => Mews\Captcha\Facades\Captcha::class,
         'Config'       => Illuminate\Support\Facades\Config::class,
         'Cookie'       => Illuminate\Support\Facades\Cookie::class,
         'Crypt'        => Illuminate\Support\Facades\Crypt::class,

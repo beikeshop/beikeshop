@@ -1,5 +1,5 @@
 <x-admin::form.row :title="$title">
-  <div class="mb-1 mt-2">
+  <div class="">
     <div class="form-check form-check-inline">
       @php
         $checked = $value ? 'checked' : '';

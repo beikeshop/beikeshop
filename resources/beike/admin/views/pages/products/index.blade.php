@@ -54,6 +54,29 @@
               </select>
             </div>
 
+            <div class="col-xxl-40 col-xl-6 col-lg-8 col-md-8 d-flex align-items-center mb-3">
+              <label class="filter-title">{{ __('common.sales') }}</label>
+              <div class="d-flex align-items-center flex-nowrap">
+                <el-date-picker
+                  format="yyyy-MM-dd"
+                  value-format="yyyy-MM-dd"
+                  type="date"
+                  size="small"
+                  placeholder="{{ __('common.pick_datetime') }}"
+                  v-model="filter.sales_start">
+                </el-date-picker>
+                <span class="mx-2">~</span>
+                <el-date-picker
+                  format="yyyy-MM-dd"
+                  value-format="yyyy-MM-dd"
+                  type="date"
+                  size="small"
+                  placeholder="{{ __('common.pick_datetime') }}"
+                  v-model="filter.sales_end">
+                </el-date-picker>
+              </div>
+            </div>
+
             @hook('admin.product.list.filter')
           </div>
 
@@ -110,6 +133,15 @@
                 <th>{{ __('common.id') }}</th>
                 <th>{{ __('product.image') }}</th>
                 <th>{{ __('product.name') }}</th>
+                <th>
+                  <div class="d-flex align-items-center">
+                    {{ __('common.sales') }}
+                    <div class="d-flex flex-column ml-1 order-by-wrap">
+                      <i class="el-icon-caret-top" @click="checkedOrderBy('sales:asc')"></i>
+                      <i class="el-icon-caret-bottom" @click="checkedOrderBy('sales:desc')"></i>
+                    </div>
+                  </div>
+                </th>
                 <th>{{ __('product.price') }}</th>
                 <th>{{ __('product.quantity') }}</th>
                 <th>
@@ -150,6 +182,7 @@
                       <p title="{{ $product['name'] }}" class="mb-1">{{ $product['name'] }}</p>
                     </div>
                   </td>
+                  <td>{{ $product['sales'] }}</td>
                   <td>{{ $product['price_formatted'] }}</td>
                   <td>{{ $product['quantity'] }}</td>
                   <td>{{ $product['created_at'] }}</td>
@@ -209,6 +242,8 @@
           sku: bk.getQueryString('sku'),
           model: bk.getQueryString('model'),
           active: bk.getQueryString('active'),
+          sales_start: bk.getQueryString('sales_start'),
+          sales_end: bk.getQueryString('sales_end'),
           sort: bk.getQueryString('sort', ''),
           order: bk.getQueryString('order', ''),
         },

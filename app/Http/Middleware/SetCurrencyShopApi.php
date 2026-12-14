@@ -12,6 +12,7 @@
 
 namespace App\Http\Middleware;
 
+use Beike\Repositories\CurrencyRepo;
 use Closure;
 use Illuminate\Http\Request;
 
@@ -30,7 +31,12 @@ class SetCurrencyShopApi
         if (empty($currency)) {
             $currency = $request->get('currency');
         }
-        $currency = $currency ?? system_setting('base.currency');
+        $defaultCurrency = system_setting('base.currency');
+        $currency        = $currency ?? $defaultCurrency;
+        if (! CurrencyRepo::listEnabled()->contains('code', $currency)) {
+            $currency = $defaultCurrency;
+        }
+
         register('currency', $currency);
 
         return $next($request);

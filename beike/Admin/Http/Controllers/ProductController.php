@@ -26,8 +26,13 @@ class ProductController extends Controller
     {
         $requestData    = $request->all();
         if (! isset($requestData['sort'])) {
-            $requestData['sort']  = 'products.updated_at';
-            $requestData['order'] = 'desc';
+            if (! empty($requestData['sales_start']) || ! empty($requestData['sales_end'])) {
+                $requestData['sort']  = 'sales';
+                $requestData['order'] = 'desc';
+            } else {
+                $requestData['sort']  = 'products.updated_at';
+                $requestData['order'] = 'desc';
+            }
         }
         $productList    = ProductRepo::list($requestData);
         $products       = ProductResource::collection($productList);

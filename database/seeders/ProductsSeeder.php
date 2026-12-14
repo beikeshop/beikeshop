@@ -94,7 +94,7 @@ class ProductsSeeder extends Seeder
                 "position" => 0,
                 "active" => 1,
                 "variables" => "[{\"name\": {\"en\": \"Size\", \"zh_cn\": \"尺码\"}, \"values\": [{\"name\": {\"en\": \"L\", \"zh_cn\": \"L\"}, \"image\": \"\"}, {\"name\": {\"en\": \"M\", \"zh_cn\": \"M\"}, \"image\": \"\"}], \"isImage\": false}, {\"name\": {\"en\": \"Color\", \"zh_cn\": \"颜色\"}, \"values\": [{\"name\": {\"en\": \"Yellow\", \"zh_cn\": \"黄色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"Green\", \"zh_cn\": \"绿色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"Black\", \"zh_cn\": \"黑色\"}, \"image\": \"\"}], \"isImage\": false}]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -107,7 +107,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[{\"name\": {\"en\": \"Size\", \"zh_cn\": \"尺寸\"}, \"values\": [{\"name\": {\"en\": \"S\", \"zh_cn\": \"S\"}, \"image\": \"\"}, {\"name\": {\"en\": \"M\", \"zh_cn\": \"M\"}, \"image\": \"\"}, {\"name\": {\"en\": \"L\", \"zh_cn\": \"L\"}, \"image\": \"\"}], \"isImage\": false}, {\"name\": {\"en\": \"Color\", \"zh_cn\": \"颜色\"}, \"values\": [{\"name\": {\"en\": \"Yellow\", \"zh_cn\": \"黄色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"Blue\", \"zh_cn\": \"蓝色\"}, \"image\": \"\"}], \"isImage\": false}]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -120,7 +120,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[{\"name\": {\"en\": \"Size\", \"zh_cn\": \"尺码\"}, \"values\": [{\"name\": {\"en\": \"S\", \"zh_cn\": \"S\"}, \"image\": \"\"}, {\"name\": {\"en\": \"M\", \"zh_cn\": \"M\"}, \"image\": \"\"}, {\"name\": {\"en\": \"L\", \"zh_cn\": \"L\"}, \"image\": \"\"}, {\"name\": {\"en\": \"XL\", \"zh_cn\": \"XL\"}, \"image\": \"\"}], \"isImage\": false}, {\"name\": {\"en\": \"Color\", \"zh_cn\": \"颜色\"}, \"values\": [{\"name\": {\"en\": \"Green\", \"zh_cn\": \"绿色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"White\", \"zh_cn\": \"白色\"}, \"image\": \"\"}], \"isImage\": false}]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -133,7 +133,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[{\"name\": {\"en\": \"Size\", \"zh_cn\": \"尺码\"}, \"values\": [{\"name\": {\"en\": \"S\", \"zh_cn\": \"S\"}, \"image\": \"\"}, {\"name\": {\"en\": \"M\", \"zh_cn\": \"M\"}, \"image\": \"\"}, {\"name\": {\"en\": \"L\", \"zh_cn\": \"L\"}, \"image\": \"\"}, {\"name\": {\"en\": \"XL\", \"zh_cn\": \"XL\"}, \"image\": \"\"}], \"isImage\": false}, {\"name\": {\"en\": \"Color\", \"zh_cn\": \"颜色\"}, \"values\": [{\"name\": {\"en\": \"White\", \"zh_cn\": \"白色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"Green\", \"zh_cn\": \"绿色\"}, \"image\": \"\"}], \"isImage\": false}]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -146,7 +146,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -159,7 +159,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -172,7 +172,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -185,7 +185,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -198,7 +198,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -211,7 +211,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -224,7 +224,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -237,7 +237,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -250,7 +250,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -263,7 +263,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -276,7 +276,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -289,7 +289,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ],
@@ -302,7 +302,7 @@ class ProductsSeeder extends Seeder
                 "position" => 1,
                 "active" => 1,
                 "variables" => "[{\"name\": {\"en\": \"color\", \"zh_cn\": \"颜色\"}, \"values\": [{\"name\": {\"en\": \"yellow\", \"zh_cn\": \"黄色\"}, \"image\": \"\"}, {\"name\": {\"en\": \"green\", \"zh_cn\": \"绿色\"}, \"image\": \"\"}], \"isImage\": true}, {\"name\": {\"en\": \"规格\", \"zh_cn\": \"规格\"}, \"values\": [{\"name\": {\"en\": \"450ML\", \"zh_cn\": \"450ML\"}, \"image\": \"\"}, {\"name\": {\"en\": \"500ml\", \"zh_cn\": \"500ml\"}, \"image\": \"\"}], \"isImage\": false}]",
-                "tax_class_id" => 1,
+                "tax_class_id" => 0,
                 "sales" => 0,
                 "deleted_at" => null
             ]

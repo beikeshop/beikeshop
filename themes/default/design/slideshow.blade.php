@@ -11,7 +11,7 @@
             @if (($image['type'] ?? 'image') == 'video')
             <video src="{{ $image['image'] }}" class="img-fluid w-100" controls loop autoplay muted></video>
             @else
-            <img src="{{ $image['image'] }}" fetchpriority="high" class="img-fluid seo-img" alt="{{ $image['image_alt'] ?? '' }}">
+            <img src="{{ $image['image'] }}" @include('design._responsive_image', ['image' => $image, 'sizes' => design_image_sizes($content['module_size'] ?? 'w-100', 1, 1, 768)]) fetchpriority="high" class="img-fluid seo-img" alt="{{ $image['image_alt'] ?? '' }}">
             @endif
           </a>
         </div>

@@ -13,7 +13,7 @@ BeikeShop is a modern e-commerce platform built on Laravel 12, featuring a modul
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Web Server Layer                      │
-│              (Nginx/Apache + PHP 8.2)                   │
+│              (Nginx/Apache + PHP 8.4)                   │
 └────────────────┬────────────────────────────────────────┘
                  │
 ┌────────────────▼────────────────────────────────────────┐
@@ -59,7 +59,7 @@ beikeshop/
 ├── plugins/             # Third-party plugins directory
 ├── public/              # Web root (index.php, assets)
 ├── lang/                # Multi-language files for admin and shop
-├── resources/           # Views, frontend assets, and data
+├── resources/           # Views, frontend assets, prompts, and data
 ├── routes/              # Route definitions
 ├── storage/             # Logs, cache, uploads
 ├── tests/               # PHPUnit tests
@@ -75,6 +75,8 @@ The `beike/` directory contains all BeikeShop-specific business logic:
 |-----------|-------------|
 | `Admin/` | Backend admin panel controllers, views, and logic |
 | `AdminAPI/` | Admin API controllers, routes, and providers |
+| `ShopAPI/` | Shop API controllers, routes, and libraries |
+| `Ai/` | AI assistants, prompts, routes, services, and repositories |
 | `Shop/` | Frontend storefront controllers and views |
 | `Models/` | Eloquent models (Product, Order, Customer, etc.) |
 | `Repositories/` | Data access layer (DB queries and relationships) |
@@ -109,6 +111,7 @@ Application resources are organized by runtime area:
 | `beike/shop/` | Shop frontend assets and default theme resources |
 | `data/` | Seed and static data files |
 | `js/` | Shared frontend JavaScript entry points |
+| `prompts/` | AI prompt templates |
 | `views/` | Laravel views and vendor-published views |
 
 ### Theme Structure (`themes/default/`)
@@ -201,7 +204,7 @@ php artisan plugin:model-show
 
 | Component | Minimum Version | Recommended | Notes |
 |-----------|----------------|-------------|-------|
-| **PHP** | 8.2 | 8.2+ | Required extensions: pdo_mysql, mbstring, gd, zip, bcmath, exif, pcntl, opcache |
+| **PHP** | 8.4 | 8.4+ | Required extensions: pdo_mysql, mbstring, gd, zip, bcmath, exif, pcntl, opcache |
 | **MySQL** | 5.7 | 8.0+ | Also supports PostgreSQL 14+ |
 | **Nginx** | 1.20 | 1.24+ | Required modules: rewrite, fastcgi |
 | **Apache** | 2.4 | 2.4+ | Required modules: mod_rewrite, mod_headers |

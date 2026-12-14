@@ -117,6 +117,7 @@ return [
     'uploaded'             => ':attributeのアップロードに失敗しました。',
     'url'                  => ':attributeは、有効なURL形式で指定してください。',
     'uuid'                 => ':attributeは、有効なUUIDでなければなりません。',
+    'captcha'              => ':attribute が正しくありません。',
     'attributes'           => [
         'address'                  => '住所',
         'age'                      => '年',

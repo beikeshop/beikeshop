@@ -61,8 +61,9 @@ class Http extends PendingRequest
         $this->tokenService = self::$tokenServiceInstance;
 
         $this->withOptions([
-            'verify'  => config('beike.http_verify_ssl', true),
-            'timeout' => config('beike.http_timeout', 0),
+            'verify'          => config('beike.http_verify_ssl', true),
+            'timeout'         => config('beike.http_timeout', 0),
+            'connect_timeout' => 0,
         ]);
     }
 
@@ -78,7 +79,7 @@ class Http extends PendingRequest
     {
         $startTime      = microtime(true);
         $queryParams    = $this->parseQueryParams($query);
-        $timeout        = $queryParams['timeout']        ?? request()->query('timeout');
+        $timeout        = $queryParams['timeout']           ?? request()->query('timeout');
         $throwException = $queryParams['throwException'] ?? request()->query('throwException') ?? true;
 
         [$url, $path, $queryString] = $this->buildRequestUrl($apiEndPoint, $queryParams);

@@ -12,10 +12,13 @@ return [
     'oss_download_empty_file'       => 'Konten file yang diunduh dari OSS kosong',
     'oss_download_request_failed'   => 'Permintaan unduhan OSS gagal',
     'oss_download_exception'        => 'Pengecualian unduhan OSS',
+    'invalid_download_source'       => 'Sumber unduhan tidak valid: :source',
+    'operation_failed'              => 'Operasi unduhan plugin gagal (:operation)',
 
     // ZIP file validation errors
     'file_too_short'     => 'Konten file terlalu pendek, bukan file ZIP yang valid',
     'invalid_zip_format' => 'File yang diunduh bukan format ZIP yang valid',
+    'invalid_file_type'  => 'Jenis file tidak valid: :mime_type',
     'file_too_large'     => 'File plugin terlalu besar, melebihi batas :sizeMB',
     'file_too_small'     => 'File plugin terlalu kecil, mungkin rusak',
 
@@ -28,6 +31,8 @@ return [
     'rename_plugin_dir_failed'      => 'Gagal mengganti nama direktori plugin',
     'create_plugin_dir_failed'      => 'Gagal membuat direktori plugin: :path',
     'cannot_open_zip_or_not_exists' => 'Tidak dapat membuka file ZIP atau file tidak ada!',
+    'dangerous_file_detected'       => 'File berbahaya terdeteksi: :file',
+    'path_traversal_detected'       => 'Penelusuran jalur terdeteksi: :file',
 
     // Validation related errors
     'invalid_plugin_code'              => 'Format kode plugin tidak valid',

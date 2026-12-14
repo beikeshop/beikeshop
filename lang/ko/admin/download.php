@@ -12,10 +12,13 @@ return [
     'oss_download_empty_file'       => 'OSS에서 다운로드된 파일 내용이 비어있습니다',
     'oss_download_request_failed'   => 'OSS 다운로드 요청 실패',
     'oss_download_exception'        => 'OSS 다운로드 예외',
+    'invalid_download_source'       => '잘못된 다운로드 소스: :source',
+    'operation_failed'              => '플러그인 다운로드 작업에 실패했습니다 (:operation)',
 
     // ZIP file validation errors
     'file_too_short'     => '파일 내용이 너무 짧습니다, 유효한 ZIP 파일이 아닙니다',
     'invalid_zip_format' => '다운로드된 파일이 유효한 ZIP 형식이 아닙니다',
+    'invalid_file_type'  => '잘못된 파일 형식: :mime_type',
     'file_too_large'     => '플러그인 파일이 너무 큽니다, :sizeMB 제한을 초과했습니다',
     'file_too_small'     => '플러그인 파일이 너무 작습니다, 손상되었을 수 있습니다',
 
@@ -28,6 +31,8 @@ return [
     'rename_plugin_dir_failed'      => '플러그인 디렉토리 이름 변경 실패',
     'create_plugin_dir_failed'      => '플러그인 디렉토리 생성 실패: :path',
     'cannot_open_zip_or_not_exists' => 'ZIP 파일을 열 수 없거나 파일이 존재하지 않습니다!',
+    'dangerous_file_detected'       => '위험한 파일이 감지되었습니다: :file',
+    'path_traversal_detected'       => '경로 탐색이 감지되었습니다: :file',
 
     // Validation related errors
     'invalid_plugin_code'              => '유효하지 않은 플러그인 코드 형식',

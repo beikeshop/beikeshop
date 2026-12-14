@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => 'Root アカウントを削除できません',
     'error_email'            => '正しいメール形式を入力してください',
+    'user_agent'         => 'User-Agent（ブラウザ識別子）',
     'confirm_delete_address' => '本当にアドレスを削除しますか? ',
 ];

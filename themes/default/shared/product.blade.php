@@ -6,17 +6,30 @@
       @hookwrapper('product_list.item.image')
       <img
         data-sizes="auto"
+        @if (!empty($product['images_srcset'][0]))
+        data-srcset="{{ $product['images_srcset'][0] }}"
+        style="width: 100%; aspect-ratio: {{ system_setting('base.product_image_origin_width', 800) }} / {{ system_setting('base.product_image_origin_height', 800) }}; object-fit: contain"
+        @endif
         data-src="{{ $product['images'][0] ?? image_resize('', 500, 500) }}"
         src="{{ image_resize('', 500, 500) }}"
         alt="{{ $product['name'] }}"
         class="img-fluid image-before lazyload">
         @if (count($product['images']) > 1)
+        <picture>
+        <source media="(min-width: 768px) and (hover: hover) and (pointer: fine)"
+          data-srcset="{{ ($product['images_srcset'][1] ?? '') ?: ($product['images'][1] ?? image_resize('', 500, 500)) }}">
         <img
+        data-sizes="auto"
+        @if (!empty($product['images_srcset'][1]))
+        style="width: 100%; aspect-ratio: {{ system_setting('base.product_image_origin_width', 800) }} / {{ system_setting('base.product_image_origin_height', 800) }}; object-fit: contain"
+        @endif
         width="600"
         height="600"
-        src="{{ $product['images'][1] ?? image_resize('', 500, 500) }}"
+        data-src="{{ image_resize('', 500, 500) }}"
+        src="{{ image_resize('', 500, 500) }}"
         alt="{{ $product['name'] }}"
-        class="img-fluid image-after">
+        class="img-fluid image-after lazyload">
+        </picture>
         @endif
       @endhookwrapper
     </a>

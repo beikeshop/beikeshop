@@ -23,7 +23,7 @@ class CountryResource extends JsonResource
             'name'             => $this->name,
             'code'             => $this->code,
             'continent'        => $this->continent,
-            'continent_format' => trans('country.' . ($this->continent ?: 'null')),
+            'continent_format' => $this->continent_format,
             'sort_order'       => $this->sort_order,
             'active'           => $this->active,
             'created_at'       => time_format($this->created_at),

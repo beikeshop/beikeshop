@@ -13,6 +13,7 @@
 namespace Beike\Repositories;
 
 use Beike\Models\Country;
+use Beike\Models\Continent;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -141,7 +142,7 @@ class CountryRepo
      */
     public static function all()
     {
-        return Country::query()->select('id', 'name')->get();
+        return Country::query()->select('id', 'name', 'continent')->get();
     }
 
     /**
@@ -149,14 +150,8 @@ class CountryRepo
      */
     public static function getContinents(): array
     {
-        $result = [];
-        foreach (Country::CONTINENTS as $continent) {
-            $result[] = [
-                'code'  => $continent,
-                'label' => trans("country.{$continent}"),
-            ];
-        }
-
-        return $result;
+        return Continent::query()->where('active', true)->orderBy('sort_order')->orderBy('id')->get(['code', 'name'])
+            ->map(fn (Continent $continent) => ['code' => $continent->code, 'label' => $continent->name])
+            ->all();
     }
 }

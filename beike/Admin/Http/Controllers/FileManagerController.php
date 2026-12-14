@@ -150,8 +150,8 @@ class FileManagerController extends Controller
                 throw new \Exception(trans('admin/file_manager.invalid_request_data'));
             }
 
-            $basePath = $requestData['path']  ?? '';
-            $files    = $requestData['files'] ?? [];
+            $basePath = $requestData['path'] ?? '';
+            $files    = $requestData['files']   ?? [];
 
             // 验证基础路径
             if (! is_string($basePath) || str_contains($basePath, '..')) {
@@ -317,7 +317,7 @@ class FileManagerController extends Controller
         $files = $this->getFiles($request);
 
         return [
-            'name'  => $originName,
+            'name'  => basename($fileData['path']),
             'url'   => $fileData['url'],
             'path'  => $fileData['path'],
             'files' => $files,

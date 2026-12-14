@@ -26,6 +26,7 @@ class SkuDetail extends JsonResource
             'active'              => $this->active,
             'images'              => array_map(function ($image) {
                 return [
+                    'srcset'  => image_srcset($image),
                     'preview' => image_resize($image, 500, 500),
                     'popup'   => image_resize($image, 800, 800),
                     'thumb'   => image_resize($image, 150, 150),

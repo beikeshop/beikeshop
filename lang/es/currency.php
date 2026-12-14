@@ -22,4 +22,5 @@ return [
     'symbol_right'   => 'signo correcto',
     'thousand_point' => ',',
     'value'          => 'valor del tipo de cambio',
+    'error_code'     => 'El código de moneda ya existe.',
 ];

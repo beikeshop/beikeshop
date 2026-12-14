@@ -7,8 +7,20 @@
       <text-i18n v-model="form.title"></text-i18n>
     </div>
 
-    <div class="module-editor-row">{{ __('admin/builder.modules_content') }}</div>
     <div class="module-edit-group">
+      <div class="module-edit-title">{{ __('admin/builder.modules_page_source') }}</div>
+      <el-radio-group v-model="form.source" size="mini">
+        <el-radio-button label="latest">{{ __('admin/builder.modules_latest_pages') }}</el-radio-button>
+        <el-radio-button label="custom">{{ __('admin/builder.modules_custom_pages') }}</el-radio-button>
+      </el-radio-group>
+    </div>
+
+    <div class="module-editor-row">{{ __('admin/builder.modules_content') }}</div>
+    <div class="module-edit-group" v-if="form.source === 'latest'">
+      <div class="module-edit-title">{{ __('admin/builder.modules_page_limit') }}</div>
+      <el-input-number v-model="form.limit" :min="1" :step="1" step-strictly size="small" @change="limitChange"></el-input-number>
+    </div>
+    <div class="module-edit-group" v-else>
       <div class="module-edit-title">{{ __('admin/builder.modules_set_page') }}</div>
       <div class="tab-info">
         <div class="module-edit-group">
@@ -74,6 +86,8 @@ Vue.component('module-editor-page', {
 
   created: function () {
     this.form = JSON.parse(JSON.stringify(this.module));
+    this.$set(this.form, 'source', this.form.source || 'custom');
+    this.$set(this.form, 'limit', Math.max(1, parseInt(this.form.limit, 10) || 4));
     this.tabsValueProductData();
   },
 
@@ -81,6 +95,10 @@ Vue.component('module-editor-page', {
   },
 
   methods: {
+    limitChange(value) {
+      this.form.limit = Math.max(1, parseInt(value, 10) || 4);
+    },
+
     tabTitleLanguage(titles) {
       return titles['{{ locale() }}'];
     },
@@ -133,6 +151,8 @@ Vue.component('module-editor-page', {
       },
       floor: languagesFill(''),
       module_size: 'container-fluid',// 窄屏、宽屏、全屏
+      source: 'latest',
+      limit: 4,
       items: [],
       title: languagesFill('{{ __('admin/builder.text_module_title') }}'),
     };

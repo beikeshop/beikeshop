@@ -12,6 +12,7 @@
 
 namespace Beike\Admin\Services;
 
+use Beike\Services\SecureUploadService;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -316,6 +317,10 @@ class FileManagerService
             throw new \Exception(trans('admin/file_manager.target_not_exist'));
         }
 
+        if (is_file($fullOriginPath) && ! SecureUploadService::isAllowedRename($newPath)) {
+            throw new \Exception(trans('admin/file_manager.invalid_filename'));
+        }
+
         $originBase  = dirname($fullOriginPath);
         $newFullPath = $originBase . '/' . $newPath;
 
@@ -348,25 +353,7 @@ class FileManagerService
         // 路径与文件名过滤
         $savePath = $this->normalizeCatalogPath($savePath);
 
-        // 校验类型
-        $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'mp4'];
-        $allowedMimeTypes  = [
-            'image/jpeg',
-            'image/pjpeg',
-            'image/png',
-            'image/gif',
-            'image/webp',
-            'video/mp4',
-        ];
-        $extension = strtolower($file->getClientOriginalExtension());
-        $mimeType  = $file->getMimeType();
-
-        if (! in_array($extension, $allowedExtensions) || ! in_array($mimeType, $allowedMimeTypes)) {
-            throw new \Exception(trans('admin/file_manager.upload_type_fail'));
-        }
-
-        $originName = $this->getUniqueFileName($savePath, $originName);
-        $filePath   = $file->storeAs(trim($this->basePath . $savePath, '/'), $originName, 'catalog');
+        $filePath = app(SecureUploadService::class)->store($file, trim($this->basePath . $savePath, '/'), 'catalog', SecureUploadService::MEDIA_TYPES);
 
         return [
             'url'  => asset('image/catalog/' . $filePath),
@@ -504,7 +491,7 @@ class FileManagerService
     private function isValidFileName(string $fileName): bool
     {
         // 检查文件名长度
-        if (strlen($fileName) > 255 || empty(trim($fileName))) {
+        if (strlen($fileName) > 255 || empty(trim($fileName)) || str_ends_with($fileName, '.')) {
             return false;
         }
 

@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => '백그라운드 관리자의 심의가 있어야 로그인할 수 있다',
     'third_party_logins'      => '서드파티 로그인',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email은 이미 사용 중입니다. 다른 이메일 주소를 사용하세요!',
     'email_address_deleted'   => 'email이 이미 점유되어 있습니다. 다른 것으로 등록하십시오',
 ];

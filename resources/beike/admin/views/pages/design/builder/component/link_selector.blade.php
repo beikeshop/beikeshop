@@ -143,7 +143,7 @@
           {type: 'page_category', label: '{{ __('admin/builder.page_category') }}'},
           {type: 'brand', label: '{{ __('admin/builder.text_manufacturer') }}'},
           {type: 'static',label: '{{ __('admin/builder.text_static') }}'},
-          {type: 'custom',label: '{{ __('admin/builder.text_custom') }}'}
+          {type: 'custom',label: '{{ __('admin/builder.text_custom') }}'},
           @hook('admin.design.builder.link.type.after')
         ],
         static: [

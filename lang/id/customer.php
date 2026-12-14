@@ -14,6 +14,7 @@ return [
     'approved'       => 'Telah ditinjau',
     'customer_group' => 'Grup Pelanggan',
     'email'          => 'Surel',
+'ip'              => 'IP Pendaftaran',
     'from'           => 'Sumber Terdaftar',
     'name'           => 'Nama',
     'pending'        => 'Untuk ditinjau',

@@ -29,4 +29,5 @@ return [
     'sale_price'        => 'So, das kaufhaus.',
     'service_type'      => 'Diensttyp',
     'update_status'     => 'Aktualisierungsstatus',
+    'notify'            => 'Kunden benachrichtigen',
 ];

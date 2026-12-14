@@ -22,4 +22,5 @@ return [
     'symbol_right'   => 'simbol kanan',
     'thousand_point' => ',',
     'value'          => 'nilai tukar',
+    'error_code'     => 'Kode mata uang sudah ada.',
 ];

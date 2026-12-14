@@ -392,7 +392,7 @@ class DashboardService
         $cacheKey = $this->generateCacheKey('product_ranking', $type, $timeRange);
 
         // 尝试从缓存获取数据
-        return $this->remember($cacheKey, function () use ($type, $timeRange) {
+        $result = $this->remember($cacheKey, function () use ($type, $timeRange) {
             // 如果启用模拟数据，使用模拟数据生成器
             if ($this->useMockData) {
                 return $this->mockDataGenerator->generateProductRanking($type, $timeRange);
@@ -463,6 +463,9 @@ class DashboardService
                 ];
             })->toArray();
         });
+
+        // 修复：确保返回数组，防止缓存返回 null
+        return $result ?? [];
     }
 
     /**

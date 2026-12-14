@@ -7,7 +7,7 @@ This file provides guidance to Claude Code when working with BeikeShop.
 BeikeShop - Open-source cross-border e-commerce system built on Laravel, supporting multi-language and multi-currency.
 
 **Tech Stack:**
-- PHP 8.2+
+- PHP 8.4+
 - Laravel 12
 - MySQL 5.7+ / 8.0
 - Nginx / Apache
@@ -69,12 +69,14 @@ beikeshop/
 ├── beike/                 # BeikeShop core modules
 │   ├── Admin/             # Admin panel module
 │   ├── AdminAPI/          # Admin API module
+│   ├── Ai/                # AI assistant module
 │   ├── Shop/              # Frontend shop module
+│   ├── ShopAPI/           # Shop API module
 │   └── Installer/         # Installation module
 ├── config/                # Configuration files
 ├── database/              # Migrations and seeders
 ├── lang/                  # Language files
-├── resources/             # Views, frontend assets, data
+├── resources/             # Views, frontend assets, prompts, data
 ├── routes/                # Route definitions
 ├── storage/               # Logs, cache, uploads
 └── public/                # Public assets, index.php

@@ -30,6 +30,11 @@ export default {
         iframe.name = frameId;
 
         var checkFrame = setInterval(function() {
+          if (!iframe.isConnected) {
+            clearInterval(checkFrame);
+            return;
+          }
+
           try {
             var iframeWindow = window.frames[frameId];
             if (iframeWindow && iframeWindow.document.readyState === 'complete') {

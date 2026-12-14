@@ -29,4 +29,5 @@ return [
     'sale_price'        => 'Euros)',
     'service_type'      => 'Tipo de servicio',
     'update_status'     => 'actualizar estado',
+    'notify'            => 'Notificar al cliente',
 ];

@@ -42,6 +42,9 @@ return [
     'customer_rejected'       => '该用户审核未通过',
     'third_party_logins'      => '第三方登录',
 
+    'captcha'                 => '验证码',
+    'enter_captcha'           => '请输入验证码',
+
     'email_address_error'     => ':email已经被使用，请更换邮箱地址',
     'email_address_deleted'   => 'email 已被占用，请用其它注册',
 

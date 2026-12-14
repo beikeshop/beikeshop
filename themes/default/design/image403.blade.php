@@ -11,7 +11,7 @@
       <div class="row g-3 g-lg-4">
         @foreach ($content['images'] as $item)
         <div class="col-6 col-md-3">
-          <a class="image-wrap" href="{{ $item['link']['link'] ?: 'javascript:void(0)' }}"><img src="{{ $item['image'] }}" alt="{{ $item['image_alt'] ?? ''}}" class="img-fluid seo-img">
+          <a class="image-wrap" href="{{ $item['link']['link'] ?: 'javascript:void(0)' }}"><img src="{{ $item['image'] }}" @include('design._responsive_image', ['image' => $item, 'sizes' => design_image_sizes($content['module_size'] ?? 'container-fluid', 4, 2, 768)]) alt="{{ $item['image_alt'] ?? ''}}" class="img-fluid seo-img">
             @if ($item['title'])
             <span class="title">{{ $item['title'] }}</span>
             @endif

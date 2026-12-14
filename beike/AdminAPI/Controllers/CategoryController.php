@@ -63,16 +63,20 @@ class CategoryController
      */
     public function store(CategoryRequest $request)
     {
-        $requestData = $request->all();
-        $category    = (new CategoryService)->createOrUpdate($requestData, null);
-        $data        = [
-            'category'     => $category,
-            'request_data' => $requestData,
-        ];
+        try {
+            $requestData = $request->all();
+            $category    = (new CategoryService)->createOrUpdate($requestData, null);
+            $data        = [
+                'category'     => $category,
+                'request_data' => $requestData,
+            ];
 
-        hook_action('admin_api.category.save.after', $data);
+            hook_action('admin_api.category.save.after', $data);
 
-        return $data;
+            return json_success(trans('common.created_success'), $category);
+        } catch (\Exception $e) {
+            return json_fail($e->getMessage());
+        }
     }
 
     /**
@@ -85,16 +89,20 @@ class CategoryController
      */
     public function update(CategoryRequest $request, Category $category)
     {
-        $requestData = $request->all();
-        $category    = (new CategoryService)->createOrUpdate($requestData, $category);
-        $data        = [
-            'category'     => $category,
-            'request_data' => $requestData,
-        ];
+        try {
+            $requestData = $request->all();
+            $category    = (new CategoryService)->createOrUpdate($requestData, $category);
+            $data        = [
+                'category'     => $category,
+                'request_data' => $requestData,
+            ];
 
-        hook_action('admin_api.category.save.after', $data);
+            hook_action('admin_api.category.save.after', $data);
 
-        return $data;
+            return json_success(trans('common.updated_success'), $category);
+        } catch (\Exception $e) {
+            return json_fail($e->getMessage());
+        }
     }
 
     /**

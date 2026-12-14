@@ -68,6 +68,7 @@
         <table class="table table-bordered" style="line-height: 1.6;">
           <thead>
             <tr>
+              <th>{{ __('common.continent') }}</th>
               <th>{{ __('admin/region.country') }}</th>
               <th>{{ __('admin/region.zone') }}</th>
               <th></th>
@@ -76,9 +77,17 @@
           <tbody>
             <tr v-for="rule, index in dialog.form.region_zones" :key="index">
               <td>
+                <el-select v-model="rule.continent" size="mini" filterable
+                  placeholder="{{ __('common.continent') }}" @change="(e) => {continentChange(e, index)}">
+                  <el-option v-for="item, option_index in source.continents" :key="index + '-continent-' + option_index" :label="item.label" :value="item.code">
+                  </el-option>
+                </el-select>
+              </td>
+              <td>
                 <el-select v-model="rule.country_id" size="mini" filterable
                   placeholder="{{ __('admin/customer.choose_country') }}" @change="(e) => {countryChange(e, index)}">
-                  <el-option v-for="item, option_index in source.countries" :key="index + '-' + option_index" :label="item.name" :value="item.id">
+                  <el-option label="{{ __('common.all') }}" :value="0"></el-option>
+                  <el-option v-for="item, option_index in countriesFor(rule.continent)" :key="index + '-' + option_index" :label="item.name" :value="item.id">
                   </el-option>
                 </el-select>
               </td>
@@ -125,6 +134,8 @@
           all_tax_rates: @json($all_tax_rates ?? []),
           bases: @json($bases ?? []),
           countries: @json($countries ?? []),
+          continents: @json($continents ?? []),
+          allText: @json(__('common.all')),
           country_id: @json((int)system_setting('base.country_id')),
         },
 
@@ -153,7 +164,7 @@
       beforeMount() {
         $http.get(`countries/${this.source.country_id}/zones`).then((res) => {
           this.dialog.zones = [
-            {name: '{{ __('common.please_choose') }}', id: 0},
+            {name: this.source.allText, id: 0},
             ...res.data.zones
           ]
         })
@@ -173,8 +184,15 @@
             let tax = this.regions[this.dialog.index];
 
             tax.region_zones.forEach(e => {
+              if (!e.continent) {
+                e.continent = this.countryContinent(e.country_id)
+              }
+              if (!e.country_id) {
+                this.$set(e, 'zones', [{name: this.source.allText, id: 0}])
+                return
+              }
               $http.get(`countries/${e.country_id}/zones`).then((res) => {
-                let zones = [{name: '{{ __('common.please_choose') }}', id: 0}, ...res.data.zones]
+                let zones = [{name: this.source.allText, id: 0}, ...res.data.zones]
                 this.$set(e, 'zones', zones)
               })
             })
@@ -193,9 +211,10 @@
           const based = this.source.bases[0] || '';
 
           this.dialog.form.region_zones.push({
-            country_id: this.source.country_id,
+            continent: this.countryContinent(this.source.country_id),
+            country_id: 0,
             zone_id: 0,
-            zones: this.dialog.zones,
+            zones: [{name: this.source.allText, id: 0}],
           })
         },
 
@@ -226,13 +245,35 @@
         },
 
         countryChange(e, index) {
+          if (!e) {
+            this.dialog.form.region_zones[index].zones = [{name: this.source.allText, id: 0}]
+            this.dialog.form.region_zones[index].zone_id = 0
+            return
+          }
           $http.get(`countries/${e}/zones`).then((res) => {
             this.dialog.form.region_zones[index].zones = [
-              {name: '{{ __('common.please_choose') }}', id: 0},
+              {name: this.source.allText, id: 0},
               ...res.data.zones
             ]
             this.dialog.form.region_zones[index].zone_id = 0
           })
+        },
+
+        countriesFor(continent) {
+          if (!continent) return []
+          return this.source.countries.filter(item => (item.continent || '') === continent)
+        },
+
+        countryContinent(countryId) {
+          const country = this.source.countries.find(item => item.id === countryId)
+          return country?.continent || ''
+        },
+
+        continentChange(continent, index) {
+          const rule = this.dialog.form.region_zones[index]
+          rule.country_id = 0
+          rule.zone_id = 0
+          rule.zones = [{name: this.source.allText, id: 0}]
         },
 
         deleteCustomer(id, index) {

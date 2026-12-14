@@ -14,6 +14,7 @@ return [
     'approved'       => '審査済みです',
     'customer_group' => 'ユーザー・グループ',
     'email'          => 'Email',
+'ip'              => '登録IP',
     'from'           => '登録ソース',
     'name'           => '名前',
     'pending'        => '審査待ちです',

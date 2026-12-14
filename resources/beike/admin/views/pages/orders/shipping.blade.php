@@ -41,6 +41,7 @@
               $order['shipping_telephone'] . ")" . ' ' . $order['shipping_address_1'] . ' ' .
               $order['shipping_address_2'] . ' ' . $order['shipping_city'] . ' ' . $order['shipping_zone'] . ' ' .
               $order['shipping_country'] }}<br />
+              <b>{{ __("admin/customer.zipcode") }}: </b> {{ $order['shipping_zipcode'] }}
             </td>
             <td style="width: 50%;">
               <b>{{ __("admin/order.order_number") }}: </b> {{ $order['number'] }}<br />
@@ -89,8 +90,8 @@
           <tr>
             <td colspan="3">
               <b>{{ $order['store_name'] }}</b> <br />
-              <b>{{ __("admin/order.telephone") }}: </b> {{ $order['shipping_telephone'] }}<br />
-              <b>{{ __("admin/order.email") }}: </b> {{ $order['email'] }}<br />
+              <b>{{ __("admin/order.telephone") }}: </b> {{ system_setting('base.telephone', '') }}<br />
+              <b>{{ __("admin/order.email") }}: </b> {{ system_setting('base.email', '') }}<br />
               <b>{{ __("admin/order.website") }}: </b> <a href="{{ $order['website'] }}">{{ $order['website'] }}</a>
             </td>
             </td>

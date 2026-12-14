@@ -22,4 +22,5 @@ return [
     'symbol_right'   => '右符號',
     'thousand_point' => ',',
     'value'          => '匯率值',
+    'error_code'     => '編碼已存在。',
 ];

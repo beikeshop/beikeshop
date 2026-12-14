@@ -21,8 +21,9 @@ class RegionController
     public function index()
     {
         $data = [
-            'regions'   => RegionRepo::getList(),
-            'countries' => CountryRepo::all(),
+            'regions'    => RegionRepo::getList(),
+            'countries'  => CountryRepo::all(),
+            'continents' => CountryRepo::getContinents(),
         ];
 
         $data = hook_filter('admin.region.index.data', $data);

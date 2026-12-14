@@ -67,7 +67,7 @@ class OrderController
         $comment = $request->get('comment');
         $notify  = $request->get('notify');
 
-        $shipment = ShipmentService::handleShipment(\request('express_code'), \request('express_number'));
+        $shipment = ShipmentService::handleShipment($request->get('express_code'), $request->get('express_number'));
 
         $stateMachine = new StateMachineService($order);
         $stateMachine->setShipment($shipment)->changeStatus($status, $comment, $notify);
@@ -93,5 +93,19 @@ class OrderController
         ]);
 
         return json_success(trans('common.updated_success'));
+    }
+
+    /**
+     * 新增发货信息
+     */
+    public function createShipment(Request $request, Order $order): JsonResponse
+    {
+        $data     = $request->all();
+        $shipment = ShipmentService::handleShipment($request->get('express_code'), $request->get('express_number'));
+        ShipmentService::addShipment($order->id, $shipment);
+
+        hook_action('admin.order.add_shipment.after', $data);
+
+        return json_success(trans('common.created_success'));
     }
 }

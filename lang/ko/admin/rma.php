@@ -29,4 +29,5 @@ return [
     'sale_price'        => '가격',
     'service_type'      => '서비스 유형',
     'update_status'     => '업데이트 상태',
+    'notify'            => '고객에게 알림',
 ];

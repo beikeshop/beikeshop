@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => '需要後臺管理員審覈後才能登錄',
     'third_party_logins'      => '第三方登錄',
 
+    'captcha'                 => '驗證碼',
+    'enter_captcha'           => '請輸入驗證碼',
+
     'email_address_error'     => ':email 已經被使用，請更換電郵地址',
     'email_address_deleted'   => 'email 已被占用，請用其它註冊',
 ];

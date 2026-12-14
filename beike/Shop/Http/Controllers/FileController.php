@@ -2,6 +2,7 @@
 
 namespace Beike\Shop\Http\Controllers;
 
+use Beike\Services\SecureUploadService;
 use Beike\Shop\Http\Requests\UploadRequest;
 
 class FileController extends Controller
@@ -22,7 +23,7 @@ class FileController extends Controller
         // 清理类型参数，防止路径遍历
         $type = $this->sanitizeType($type);
 
-        $path = $file->store($type, 'upload');
+        $path = app(SecureUploadService::class)->store($file, $type, 'upload', SecureUploadService::MEDIA_TYPES);
 
         $data = [
             'url'   => asset('upload/' . $path),

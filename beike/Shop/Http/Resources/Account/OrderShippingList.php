@@ -34,6 +34,7 @@ class OrderShippingList extends JsonResource
             'shipping_telephone'      => $this->shipping_telephone,
             'shipping_country'        => $this->shipping_country,
             'shipping_zone'           => $this->shipping_zone,
+            'shipping_zipcode'        => $this->shipping_zipcode,
             'shipping_city'           => $this->shipping_city,
             'shipping_address_1'      => $this->shipping_address_1,
             'shipping_address_2'      => $this->shipping_address_2,

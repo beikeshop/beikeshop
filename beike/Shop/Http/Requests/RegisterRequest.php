@@ -40,7 +40,17 @@ class RegisterRequest extends FormRequest
                 },
             ],
             'password' => 'required|confirmed',
+            'captcha'  => $this->isCaptchaRequired(),
         ];
+    }
+
+    private function isCaptchaRequired(): string
+    {
+        if ($this->is('api/*')) {
+            return 'nullable';
+        }
+
+        return system_setting('base.captcha_registration', '1') ? 'required|captcha' : 'nullable';
     }
 
     public function attributes()
@@ -48,6 +58,7 @@ class RegisterRequest extends FormRequest
         return [
             'email'    => trans('shop/login.email_address'),
             'password' => trans('shop/login.password'),
+            'captcha'  => trans('shop/login.captcha'),
         ];
     }
 }

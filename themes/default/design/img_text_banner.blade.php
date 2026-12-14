@@ -16,7 +16,7 @@
         </div>
         <div class="col-12 col-lg-6 px-0">
           <div class="img-wrap">
-            <img src="{{ $content['image'] }}" class="img-fluid seo-img" alt="{{ $content['image_alt'] ?? '' }}">
+            <img src="{{ $content['image'] }}" @include('design._responsive_image', ['image' => $content, 'sizes' => design_image_sizes($content['module_size'] ?? 'container-fluid', 2, 1, 992)]) class="img-fluid seo-img" alt="{{ $content['image_alt'] ?? '' }}">
           </div>
         </div>
       </div>

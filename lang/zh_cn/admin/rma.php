@@ -28,6 +28,7 @@ return [
     'current_state'     => '当前状态',
     'modify_status'     => '修改状态',
     'remarks'           => '备注信息',
+    'notify'            => '是否通知客户',
     'update_status'     => '更新状态',
     'operation_history' => '操作历史',
     'order_number'      => '订单号',

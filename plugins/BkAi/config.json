@@ -1,15 +1,15 @@
 {
     "code": "bk_ai",
     "name": {
-        "zh_cn": "AI智能生成商品描述文案/图片",
-        "en": "AI intelligently generates product description text/pictures"
+        "zh_cn": "AI自动生成商品描述文案/图片",
+        "en": "AI-Powered Text and Image Generation"
     },
     "description": {
-        "zh_cn": "AI智能生成商品描述文案/图片",
+        "zh_cn": "AI自动生成商品描述文案/图片",
         "en": "AI intelligently generates product description text/pictures"
     },
     "type": "feature",
-    "version": "v1.1.0",
+    "version": "v1.4.0",
     "icon": "/image/logo.png",
     "author": {
         "name": "成都光大网络科技有限公司",

@@ -31,12 +31,17 @@ class ProductSimple extends JsonResource
             throw new \Exception("invalid master sku for product {$this->id}");
         }
 
-        $name   = $this->description->name ?? '';
+        $name       = $this->description->name ?? '';
         $images     = array_filter($this->images ?? [], function ($image) {
             $isYouTube = str_contains($image, 'youtube.com/watch') || str_contains($image, 'youtu.be/');
+
             return ! str_ends_with($image, '.mp4') && ! $isYouTube;
         });
         $firstImage = ! empty($images) ? reset($images) : '';
+        $inWishlist = 0;
+        if ($this->relationLoaded('inCurrentWishlist')) {
+            $inWishlist = $this->inCurrentWishlist->id ?? 0;
+        }
 
         $data = [
             'id'                  => $this->id,
@@ -49,10 +54,12 @@ class ProductSimple extends JsonResource
             'price_format'        => currency_format($masterSku->price),
             'origin_price_format' => currency_format($masterSku->origin_price),
             'category_id'         => $this->category_id           ?? null,
-            'in_wishlist'         => $this->inCurrentWishlist->id ?? 0,
+            'in_wishlist'         => $inWishlist,
             'status'              => $this->active,
             'image'               => $firstImage,
             'image_format'        => $firstImage ? image_resize($firstImage) : '',
+
+            'images_srcset'        => array_map(fn ($image) => image_srcset($image), array_slice($images, 0, 2, true)),
 
             'images'              => array_map(function ($item) {
                 if (str_ends_with($item, '.webp')) {

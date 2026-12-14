@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => 'Akun root tidak dapat dihapus',
     'error_email'            => 'Masukkan format email yang benar',
+    'user_agent'         => 'User-Agent (ID Peramban)',
     'confirm_delete_address' => 'Anda yakin ingin menghapus alamatnya? ',
 ];

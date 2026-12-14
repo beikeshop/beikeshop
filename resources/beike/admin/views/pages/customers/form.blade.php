@@ -13,7 +13,7 @@
       <div class="col-12 col-lg-5">
         @hook('admin.customer.form.main.before')
 
-        <div class="card">
+        <div class="card h-min-700">
           <div class="card-body">
             <h5 class="mb-3">{{ __('admin/customer.user_info') }}</h5>
 
@@ -127,6 +127,19 @@
       @hook('admin.customer.form.content.after')
     </div>
 
+    <div class="card mt-4">
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="fw-bold mb-1">{{ __('customer.ip') }}</div>
+          <div class="text-secondary">@{{ form.ip || text_no_data }}</div>
+        </div>
+        <div>
+          <div class="fw-bold mb-1">{{ __('admin/customer.user_agent') }}</div>
+          <div class="text-secondary">@{{ form.user_agent || text_no_data }}</div>
+        </div>
+      </div>
+    </div>
+
     <el-dialog title="{{ __('admin/customer.edit_address') }}" :visible.sync="dialogAddress.show" width="650px"
       @close="closeAddressDialog('addressForm')">
       <el-form ref="addressForm" :rules="addressRules" :model="dialogAddress.form" label-width="100px">
@@ -203,6 +216,8 @@
           customer_group_id: @json($customer['customer_group_id']),
           active: @json($customer['active']),
           status: @json($customer['status']),
+          ip: @json($customer['ip'] ?? ''),
+          user_agent: @json($customer['user_agent'] ?? ''),
         },
 
         addresses: @json($customer['addresses'] ?? []),
@@ -260,6 +275,8 @@
             trigger: 'blur'
           }, ],
         },
+
+        text_no_data: '{{__('common.no_data')}}',
 
         @hook('admin.customer.form.vue.data')
       },

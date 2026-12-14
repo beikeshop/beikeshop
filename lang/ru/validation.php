@@ -117,6 +117,7 @@ return [
     'uploaded'             => 'Загрузка поля :attribute не удалась.',
     'url'                  => 'Значение поля :attribute имеет ошибочный формат URL.',
     'uuid'                 => 'Значение поля :attribute должно быть корректным UUID.',
+    'captcha'              => ':attribute неверен.',
     'attributes'           => [
         'address'                  => 'адрес',
         'age'                      => 'возраст',

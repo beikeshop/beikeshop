@@ -89,6 +89,19 @@
 
               @hook('account.login.new.confirm_password.bottom')
 
+              @if($captcha_registration)
+              @hookwrapper('account.login.new.captcha')
+              <el-form-item label="{{ __('shop/login.captcha') }}" prop="captcha" class="captcha-wrapper">
+                <div class="d-flex align-items-center">
+                  <el-input class="captcha-input" @keyup.enter.native="checkedBtnLogin('registerForm')" v-model="registerForm.captcha" placeholder="{{ __('shop/login.captcha') }}"></el-input>
+                  <a href="javascript:;" class="captcha-img-link" onclick="this.querySelector('img').src='{{ captcha_src() }}?'+Math.random()">
+                    <img src="{{ captcha_src() }}" alt="captcha" class="captcha-img">
+                  </a>
+                </div>
+              </el-form-item>
+              @endhookwrapper
+              @endif
+
               @hookwrapper('account.login.new.register')
               <div class="mt-5 mb-3">
                 <button type="button" @click="checkedBtnLogin('registerForm')" class="btn btn-dark btn-lg w-100 fw-bold"><i class="bi bi-person"></i> {{ __('shop/login.register') }}</button>
@@ -116,6 +129,9 @@
           email: '',
           password: '',
           password_confirmation: '',
+          @if($captcha_registration)
+          captcha: '',
+          @endif
         },
 
         loginRules: {
@@ -136,6 +152,11 @@
           password: [
             {required: true, message: '{{ __('shop/login.enter_password')}}', trigger: 'change'}
           ],
+          @if($captcha_registration)
+          captcha: [
+            {required: true, message: '{{ __('shop/login.enter_captcha') }}', trigger: 'change'}
+          ],
+          @endif
         },
         @stack('login.vue.data')
       },
@@ -179,10 +200,26 @@
                 return
               }
 
+              @if($captcha_registration)
+              if (form == 'registerForm') {
+                this.refreshCaptcha()
+              }
+              @endif
+
               layer.alert(err.response.data.message, {title: '{{ __('common.text_hint') }}', btn: ['{{ __('common.confirm') }}'], skin: 'login-alert'})
             })
           });
         },
+
+        @if($captcha_registration)
+        refreshCaptcha() {
+          const img = document.querySelector('.captcha-img');
+          if (img) {
+            img.src = '{{ captcha_src() }}&' + Math.random();
+          }
+          this.registerForm.captcha = '';
+        },
+        @endif
         @stack('login.vue.method')
       },
 

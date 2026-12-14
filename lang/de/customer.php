@@ -14,6 +14,7 @@ return [
     'approved'       => 'Buchprüfung bestanden',
     'customer_group' => 'Benutzergruppe',
     'email'          => 'E-Mail',
+'ip'              => 'Registrierungs-IP',
     'from'           => 'Registrierungsquelle',
     'name'           => 'Name',
     'pending'        => 'Ich bin offen.',

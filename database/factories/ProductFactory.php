@@ -2,10 +2,18 @@
 
 namespace Database\Factories;
 
+use Beike\Models\Product;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductFactory extends Factory
 {
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var class-string<Product>
+     */
+    protected $model = Product::class;
+
     /**
      * Define the model's default state.
      *
@@ -14,12 +22,26 @@ class ProductFactory extends Factory
     public function definition()
     {
         return [
-            'id' => 0,
-            'image' => 'path/to/image.jpg',
+            'active' => true,
+            'images' => [],
             'video' => '',
-            'sort_order' => 0,
-            'status' => true,
-            'variable' => '',
+            'position' => 0,
+            'brand_id' => 0,
+            'tax_class_id' => 0,
+            'weight' => 0,
+            'weight_class' => 0,
+            'shipping' => true,
+            'variables' => [],
         ];
+    }
+
+    /**
+     * 创建非活跃商品
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'active' => false,
+        ]);
     }
 }

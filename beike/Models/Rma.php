@@ -14,6 +14,8 @@ namespace Beike\Models;
 
 use Beike\Notifications\NewRmaAlertNotification;
 use Beike\Notifications\NewRmaNotification;
+use Beike\Notifications\ShippedRmaAlertNotification;
+use Beike\Notifications\UpdateRmaNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -68,6 +70,29 @@ class Rma extends Base
             $this->notify(new NewRmaAlertNotification($this));
         } else {
             $this->notifyNow(new NewRmaAlertNotification($this));
+        }
+    }
+
+    public function notifyAlertShippedRma()
+    {
+        $useQueue = system_setting('base.use_queue', true);
+        if ($useQueue) {
+            $this->notify(new ShippedRmaAlertNotification($this));
+        } else {
+            $this->notifyNow(new ShippedRmaAlertNotification($this));
+        }
+    }
+
+    /**
+     * 售后状态更新通知
+     */
+    public function notifyUpdateRma(string $fromStatus)
+    {
+        $useQueue = system_setting('base.use_queue', true);
+        if ($useQueue) {
+            $this->notify(new UpdateRmaNotification($this, $fromStatus));
+        } else {
+            $this->notifyNow(new UpdateRmaNotification($this, $fromStatus));
         }
     }
 

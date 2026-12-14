@@ -117,6 +117,7 @@ return [
     'uploaded'             => 'Subir :attribute ha fallado.',
     'url'                  => ':Attribute debe ser una URL válida.',
     'uuid'                 => 'El campo :attribute debe ser un UUID válido.',
+    'captcha'              => ':attribute es incorrecto.',
     'attributes'           => [
         'address'                  => 'dirección',
         'age'                      => 'edad',

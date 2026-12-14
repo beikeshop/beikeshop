@@ -19,8 +19,8 @@ class Image extends Component
     public function __construct(string $name, ?string $title, ?string $value, ?string $description = '', bool $isRemove = false)
     {
         $this->name        = $name;
-        $this->title       = $title       ?? '';
-        $this->value       = $value       ?? '';
+        $this->title       = $title             ?? '';
+        $this->value       = $value             ?? '';
         $this->description = $description ?? '';
         $this->isRemove    = $isRemove;
     }

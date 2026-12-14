@@ -22,4 +22,5 @@ return [
     'latest_value'   => 'Latest Value',
 
     'error_value'   => 'Value required, and it must fill in 1 if the currency is default',
+    'error_code'    => 'Currency code already exists.',
 ];

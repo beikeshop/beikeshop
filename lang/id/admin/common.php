@@ -146,5 +146,7 @@ return [
         'checkout'             => 'Pengaturan Kasir',
         'picture'              => 'Pengaturan Gambar',
         'mail'                 => 'Pengaturan Email',
+        'ai'                   => 'Pengaturan AI',
+        'mcp_api_key'          => 'Kunci API MCP',
     ],
 ];

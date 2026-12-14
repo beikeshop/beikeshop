@@ -41,6 +41,7 @@ class ProductDetail extends JsonResource
             'weight_class'     => $this->weight_class                  ?? '',
             'images'           => array_map(function ($image) {
                 return [
+                    'srcset'  => image_srcset($image),
                     'preview' => image_resize($image, 600, calculate_height_by_ratio(600)),
                     'popup'   => image_resize($image, 800, calculate_height_by_ratio(800)),
                     'thumb'   => image_resize($image, 150, calculate_height_by_ratio(150)),

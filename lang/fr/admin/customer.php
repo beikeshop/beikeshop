@@ -20,6 +20,7 @@ return [
     'choose_country'         => 'Choisir un pays',
     'choose_zones'           => 'Choisir la province',
     'city'                   => 'ville',
+    'user_agent'         => 'User-Agent (identifiant navigateur)',
     'confirm_delete_address' => 'Êtes-vous sûr de vouloir supprimer l\'adresse? ',
     'customers_create'       => 'créer des clients',
     'customers_delete'       => 'supprimer des clients',

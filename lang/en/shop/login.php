@@ -42,6 +42,9 @@ return [
     'should_be_approved'      => 'The account must be approved by the administrator',
     'third_party_logins'      => 'Third-party Login',
 
+    'captcha'                 => 'Captcha',
+    'enter_captcha'           => 'Please enter captcha',
+
     'email_address_error'     => ':email is already used, please change the email address',
     'email_address_deleted'   => 'Email is already occupied, please use another one to register',
 ];

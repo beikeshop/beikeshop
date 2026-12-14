@@ -7,7 +7,7 @@
  * @link       https://beikeshop.com
  * @author     guangda <service@guangda.work>
  * @created    2023-09-09 09:09:09
- * @modified   2026-06-02 02:10:08
+ * @modified   2026-06-02 03:56:58
  */
 
 return [
@@ -106,6 +106,10 @@ return [
     'modules_select_image'             => 'Select image',
     'modules_set_coupon'               => 'Coupon Configuration',
     'modules_set_page'                 => 'Configuration article',
+    'modules_page_source'              => 'Article source',
+    'modules_latest_pages'             => 'Latest articles',
+    'modules_custom_pages'             => 'Custom articles',
+    'modules_page_limit'               => 'Number of articles',
     'modules_set_product'              => 'Configuration product',
     'modules_slides_per_view'          => 'One screen display quantity',
     'modules_slideshow'                => 'Slideshow',

@@ -29,4 +29,5 @@ return [
     'sale_price'        => '売価です',
     'service_type'      => 'サービス タイプ',
     'update_status'     => '更新ステータス',
+    'notify'            => '顧客に通知',
 ];

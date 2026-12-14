@@ -29,4 +29,5 @@ return [
     'sale_price'        => 'Prezzo di vendita',
     'service_type'      => 'tipo di servizio',
     'update_status'     => 'stato di aggiornamento',
+    'notify'            => 'Notificare il cliente',
 ];

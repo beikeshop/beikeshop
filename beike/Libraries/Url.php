@@ -26,6 +26,8 @@ class Url
         'category', 'product', 'brand', 'page', 'page_category', 'order', 'rma', 'static', 'custom',
     ];
 
+    private static array $linkCache = [];
+
     public static function getInstance(): self
     {
         return new self;
@@ -51,55 +53,69 @@ class Url
             throw new \Exception('Value must be integer, string or object');
         }
 
+        $cacheKey = $this->buildLinkCacheKey($type, $value);
+        if (isset(self::$linkCache[$cacheKey])) {
+            return self::$linkCache[$cacheKey];
+        }
+
         if ($type == 'category') {
             if (! $value instanceof \Beike\Models\Category) {
                 $value = \Beike\Models\Category::query()->find($value);
             }
 
-            return $value->url ?? '';
+            return self::$linkCache[$cacheKey] = $value->url ?? '';
         } elseif ($type == 'product') {
             if (! $value instanceof \Beike\Models\Product) {
                 $value = \Beike\Models\Product::query()->find($value);
             }
 
-            return $value->url ?? '';
+            return self::$linkCache[$cacheKey] = $value->url ?? '';
         } elseif ($type == 'brand') {
             if (! $value instanceof \Beike\Models\Brand) {
                 $value = \Beike\Models\Brand::query()->find($value);
             }
 
-            return $value->url ?? '';
+            return self::$linkCache[$cacheKey] = $value->url ?? '';
         } elseif ($type == 'page') {
             if (! $value instanceof \Beike\Models\Page) {
                 $value = \Beike\Models\Page::query()->where('active', 1)->find($value);
             }
 
-            return $value->url ?? '';
+            return self::$linkCache[$cacheKey] = $value->url ?? '';
         } elseif ($type == 'page_category') {
             if (! $value instanceof \Beike\Models\PageCategory) {
                 $value = \Beike\Models\PageCategory::query()->find($value);
             }
 
-            return $value->url ?? '';
+            return self::$linkCache[$cacheKey] = $value->url ?? '';
         } elseif ($type == 'order') {
-            return shop_route('account.order.show', ['number' => $value]);
+            return self::$linkCache[$cacheKey] = shop_route('account.order.show', ['number' => $value]);
         } elseif ($type == 'rma') {
-            return shop_route('account.rma.show', ['id' => $value]);
+            return self::$linkCache[$cacheKey] = shop_route('account.rma.show', ['id' => $value]);
         } elseif ($type == 'static') {
             if (! Route::has('shop.' . $value)) {
                 return '';
             }
 
-            return shop_route($value);
+            return self::$linkCache[$cacheKey] = shop_route($value);
         } elseif ($type == 'custom') {
             if (Str::startsWith($value, ['http://', 'https://'])) {
-                return $value;
+                return self::$linkCache[$cacheKey] = $value;
             }
 
-            return "//{$value}";
+            return self::$linkCache[$cacheKey] = "//{$value}";
         }
 
         return '';
+    }
+
+    private function buildLinkCacheKey($type, $value): string
+    {
+        if (is_object($value) && isset($value->id)) {
+            $value = $value::class . ':' . $value->id;
+        }
+
+        return $type . ':' . locale() . ':' . (string) $value;
     }
 
     /**

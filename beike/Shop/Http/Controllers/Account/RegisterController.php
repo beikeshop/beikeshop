@@ -27,11 +27,13 @@ class RegisterController extends Controller
 
     public function store(RegisterRequest $request)
     {
-        $credentials = $request->only('email', 'password');
+        $data = $request->only('email', 'password');
+        $data['ip']         = $request->ip();
+        $data['user_agent'] = $request->userAgent();
 
-        $customer               = AccountService::register($credentials);
+        $customer               = AccountService::register($data);
         $guestCartProduct       = CartRepo::allCartProducts(0);
-        auth(Customer::AUTH_GUARD)->attempt($credentials);
+        auth(Customer::AUTH_GUARD)->attempt($request->only('email', 'password'));
         CartRepo::mergeGuestCart($customer, $guestCartProduct);
 
         if ($customer->status == 'approved') {

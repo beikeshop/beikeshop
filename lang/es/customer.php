@@ -14,6 +14,7 @@ return [
     'approved'       => 'Ha sido revisado',
     'customer_group' => 'grupo de usuario',
     'email'          => 'Email',
+'ip'              => 'IP de registro',
     'from'           => 'fuente registrada',
     'name'           => 'Nombre',
     'pending'        => 'Pendiente de revisión',

@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => '不能删除Root账户',
     'error_email'            => '请输入正确邮箱格式',
+    'user_agent'         => 'User-Agent (浏览器标识)',
     'confirm_delete_address' => '确定要删除地址吗？',
 ];

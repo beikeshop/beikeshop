@@ -12,10 +12,13 @@ return [
     'oss_download_empty_file'       => '從OSS下載的檔案內容為空',
     'oss_download_request_failed'   => 'OSS下載請求失敗',
     'oss_download_exception'        => 'OSS下載異常',
+    'invalid_download_source'       => '無效的下載來源: :source',
+    'operation_failed'              => '插件下載操作失敗（:operation）',
 
     // ZIP檔案驗證錯誤
     'file_too_short'     => '檔案內容過短，不是有效的ZIP檔案',
     'invalid_zip_format' => '下載的檔案不是有效的ZIP格式',
+    'invalid_file_type'  => '無效的檔案類型: :mime_type',
     'file_too_large'     => '插件檔案過大，超過:sizeMB限制',
     'file_too_small'     => '插件檔案過小，可能已損壞',
 
@@ -28,6 +31,8 @@ return [
     'rename_plugin_dir_failed'      => '重新命名插件目錄失敗',
     'create_plugin_dir_failed'      => '建立插件目錄失敗: :path',
     'cannot_open_zip_or_not_exists' => '無法開啟ZIP檔案或檔案不存在!',
+    'dangerous_file_detected'       => '偵測到危險檔案: :file',
+    'path_traversal_detected'       => '偵測到路徑遍歷風險檔案: :file',
 
     // 驗證相關錯誤
     'invalid_plugin_code'              => '插件代碼格式無效',

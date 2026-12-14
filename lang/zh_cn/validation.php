@@ -126,6 +126,7 @@ return [
     'uploaded'             => ':attribute 上传失败。',
     'url'                  => ':attribute 无效的格式。',
     'uuid'                 => ':attribute 必须是个有效的 UUID。',
+    'captcha'              => ':attribute 不正确。',
 
     /*
     |--------------------------------------------------------------------------

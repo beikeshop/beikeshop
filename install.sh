@@ -73,7 +73,7 @@ read_env_value() {
 }
 
 detect_bt_php_runtime() {
-    local php_bin="${BT_PHP_BIN:-/www/server/php/82/bin/php}"
+    local php_bin="${BT_PHP_BIN:-/www/server/php/84/bin/php}"
 
     if [ ! -x "$php_bin" ]; then
         php_bin=$(find /www/server/php -maxdepth 3 -path '*/bin/php' 2>/dev/null | sort -V | tail -1)
@@ -101,9 +101,9 @@ detect_bt_php_runtime() {
 detect_manual_php_upstream() {
     local socket_candidates=(
         "/run/php/php-fpm.sock"
-        "/run/php/php8.2-fpm.sock"
+        "/run/php/php8.4-fpm.sock"
         "/var/run/php/php-fpm.sock"
-        "/var/run/php/php8.2-fpm.sock"
+        "/var/run/php/php8.4-fpm.sock"
         "/var/run/php-fpm/php-fpm.sock"
         "/run/php-fpm/www.sock"
     )
@@ -878,14 +878,14 @@ precheck_baota_environment() {
 
     if ! detect_bt_php_runtime; then
         print_error "BT PHP CLI not found"
-        echo "Please install PHP 8.2 in BT Panel."
+        echo "Please install PHP 8.4 in BT Panel."
         exit 1
     fi
 
     php_version="$("$BT_PHP_BIN" -r 'echo PHP_VERSION;' 2>/dev/null || true)"
-    if [ -z "$php_version" ] || ! version_ge "$php_version" "8.2.0"; then
-        print_error "PHP 8.2+ is required. Current: ${php_version:-unknown}"
-        echo "Please install PHP 8.2 in BT Panel."
+    if [ -z "$php_version" ] || ! version_ge "$php_version" "8.4.0"; then
+        print_error "PHP 8.4+ is required. Current: ${php_version:-unknown}"
+        echo "Please install PHP 8.4 in BT Panel."
         failed=1
     fi
 
@@ -977,13 +977,13 @@ precheck_manual_environment() {
 
     if ! command -v php >/dev/null 2>&1; then
         print_error "PHP CLI not found"
-        echo "Please install PHP 8.2+ before running this installer."
+        echo "Please install PHP 8.4+ before running this installer."
         exit 1
     fi
 
     php_version="$(php -r 'echo PHP_VERSION;' 2>/dev/null || true)"
-    if [ -z "$php_version" ] || ! version_ge "$php_version" "8.2.0"; then
-        print_error "PHP 8.2+ is required. Current: ${php_version:-unknown}"
+    if [ -z "$php_version" ] || ! version_ge "$php_version" "8.4.0"; then
+        print_error "PHP 8.4+ is required. Current: ${php_version:-unknown}"
         failed=1
     fi
 
@@ -1315,6 +1315,10 @@ server {
 
     location / {
         try_files \$uri \$uri/ /index.php?\$query_string;
+    }
+
+    location ~* ^/(image/catalog|upload)/.*\.(php[0-9]*|phtml|phar|pht|phps|asp|aspx|jsp|cgi|pl|py|sh)(\.|/|$) {
+        deny all;
     }
 
     location ~ \.php$ {

@@ -13,8 +13,8 @@
 return [
     'api_url'          => env('BEIKE_API', 'https://api2.beikeshop.com'),
     'official_website' => env('BEIKE_OFFICIAL_WEBSITE', 'https://beikeshop.com'),
-    'version'          => '2.0.0.32',
-    'build'            => '20260519',
+    'version'          => '3.0.0.13',
+    'build'            => '20261105',
     'website_key'      => 'OR5DOG3vnhM5A9iFz4WePCyjiDmglEbeFK8xiypjxvM=',
 
     'admin_name'      => env('ADMIN_NAME'),

@@ -48,6 +48,10 @@ class Bootstrap
         }, 1);
 
         add_hook_blade('admin.file_manager.content_head.right', function ($callback, $output, $data) {
+            if (! is_admin()) {
+                return $output;
+            }
+
             return view('BkAi::admin.file_manager_head_right', $data)->render();
         }, 1);
     }

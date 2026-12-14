@@ -8,8 +8,9 @@
         <div class="swiper-wrapper">
           @foreach($content['images'] as $image)
             <div class="swiper-slide">
-              <div class="image-wrap" style="background-image: url('{{ $image['image'] }}')">
-                <div class="container content-wrap {{ $image['text_position'] }}">
+              <div class="image-wrap" style="position: relative">
+                <img src="{{ $image['image'] }}" @include('design._responsive_image', ['image' => $image, 'sizes' => design_image_cover_sizes($image['image_path'])]) alt="{{ $image['image_alt'] ?? '' }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+                <div style="position: relative" class="container content-wrap {{ $image['text_position'] }}">
                   <div class="text-wrap" data-swiper-parallax-y="-100" data-swiper-parallax-duration="1000" data-swiper-parallax-opacity="0.5" >
                     @if ($image['sub_title'])
                       <div class="sub-title">{{ $image['sub_title'] }}</div>

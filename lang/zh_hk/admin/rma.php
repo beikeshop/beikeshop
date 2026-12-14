@@ -29,4 +29,5 @@ return [
     'sale_price'        => '售價',
     'service_type'      => '服務類型',
     'update_status'     => '更新狀態',
+    'notify'            => '是否通知客戶',
 ];

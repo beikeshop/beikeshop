@@ -50,7 +50,7 @@
                 <div class="swiper-wrapper">
                   @foreach ($product['images'] as $item)
                   <div class="swiper-slide {{ $loop->first ? 'active' : '' }}">
-                    <a href="javascript:;" data-image="{{ $item['preview'] }}" data-zoom-image="{{ $item['popup'] }}">
+                    <a href="javascript:;" data-image="{{ $item['preview'] }}" data-srcset="{{ $item['srcset'] ?? '' }}" data-zoom-image="{{ $item['popup'] }}">
                       <img src="{{ $item['thumb'] }}" alt="{{ $product['name'] }}" class="img-fluid seo-img" width="120" height="120">
                     </a>
                   </div>
@@ -67,6 +67,9 @@
               <div class="product-img">
                 <img alt="{{ $product['name'] }}"
                   src="{{ $product['images'][0]['preview'] ?? system_setting('base.placeholder') ?? asset('image/placeholder.png') }}"
+                  srcset="{{ $product['images'][0]['srcset'] ?? '' }}"
+                  sizes="(min-width: 1400px) 510px, (min-width: 992px) 42vw, 100vw"
+                  style="width: 100%; aspect-ratio: {{ system_setting('base.product_image_origin_width', 800) }} / {{ system_setting('base.product_image_origin_height', 800) }}; object-fit: contain"
                   class="img-fluid seo-img"
                   width="{{ system_setting('base.product_image_origin_width', 800) }}"
                   height="{{ system_setting('base.product_image_origin_height', 800) }}">
@@ -78,7 +81,7 @@
               <div class="swiper-wrapper">
                 @foreach ($product['images'] as $item)
                 <div class="swiper-slide d-flex align-items-center justify-content-center">
-                  <img src="{{ $item['preview'] }}" fetchpriority="high" width="{{ system_setting('base.product_image_origin_width', 800) }}" height="{{ system_setting('base.product_image_origin_height', 800) }}" class="img-fluid seo-img" alt="{{ $product['name'] }}">
+                  <img src="{{ $item['preview'] }}" srcset="{{ $item['srcset'] ?? '' }}" sizes="(min-width: 992px) 50vw, 100vw" style="width: 100%; aspect-ratio: {{ system_setting('base.product_image_origin_width', 800) }} / {{ system_setting('base.product_image_origin_height', 800) }}; object-fit: contain" fetchpriority="high" width="{{ system_setting('base.product_image_origin_width', 800) }}" height="{{ system_setting('base.product_image_origin_height', 800) }}" class="img-fluid seo-img" alt="{{ $product['name'] }}">
                 </div>
                 @endforeach
               </div>
@@ -472,7 +475,7 @@
 
           setTimeout(() => {
             this.updateProductImage()
-            $('#zoom img').attr('src', $('#swiper a').attr('data-image'));
+            $('#zoom .product-img img').attr('srcset', $('#swiper a').attr('data-srcset') || '').attr('src', $('#swiper a').attr('data-image'));
             $('#zoom').trigger('zoom.destroy');
             $('#zoom').zoom({url: $('#swiper a').attr('data-zoom-image')});
           }, 0);
@@ -574,21 +577,21 @@
                 swiper.removeAllSlides()
                 const slides = this.images.map((image, index) => `
                   <div class="swiper-slide ${index == 0 ? 'active' : ''}">
-                    <a href="javascript:;" data-image="${image['preview']}" data-zoom-image="${image['popup']}">
+                    <a href="javascript:;" data-image="${image['preview']}" data-srcset="${image['srcset'] || ''}" data-zoom-image="${image['popup']}">
                       <img src="${image['thumb']}" alt="${$('.product-name').text()}" class="img-fluid seo-img" width="120" height="120">
                     <\/a>
                   <\/div>
                 `);
                 swiper.appendSlide(slides);
 
-                $('#zoom .product-img img').prop('src', this.images[0]['preview'])
+                $('#zoom .product-img img').attr('srcset', this.images[0]['srcset'] || '').prop('src', this.images[0]['preview'])
               }
             } else {
               if (swiperMobile) {
                 swiperMobile.removeAllSlides()
                 const slides = this.images.map((image, index) => `
                   <div class="swiper-slide ${index == 0 ? 'active' : ''}">
-                    <img src="${image['preview']}" alt="${$('.product-name').text()}" class="img-fluid seo-img" width="${productImageOriginWidth}" height="${productImageOriginHeight}">
+                    <img src="${image['preview']}" srcset="${image['srcset'] || ''}" sizes="(min-width: 992px) 50vw, 100vw" style="width: 100%; aspect-ratio: ${productImageOriginWidth} / ${productImageOriginHeight}; object-fit: contain" alt="${$('.product-name').text()}" class="img-fluid seo-img" width="${productImageOriginWidth}" height="${productImageOriginHeight}">
                   <\/div>
                 `);
                 swiperMobile.appendSlide(slides);
@@ -646,7 +649,7 @@
     $(document).on("mouseover", ".product-image #swiper .swiper-slide a", function () {
       $(this).parent().addClass('active').siblings().removeClass('active');
       $('#zoom').trigger('zoom.destroy');
-      $('#zoom img').attr('src', $(this).attr('data-image'));
+      $('#zoom .product-img img').attr('srcset', $(this).attr('data-srcset') || '').attr('src', $(this).attr('data-image'));
       $('#zoom').zoom({url: $(this).attr('data-zoom-image')});
       closeVideo()
     });

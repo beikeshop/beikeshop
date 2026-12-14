@@ -22,4 +22,5 @@ return [
     'symbol_right'   => '右記号',
     'thousand_point' => ',',
     'value'          => '為替レート値',
+    'error_code'     => '通貨コードはすでに存在します。',
 ];

@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => 'Cannot delete root admin user',
     'error_email'            => 'Please enter the correct email format',
+    'user_agent'         => 'User-Agent',
     'confirm_delete_address' => 'Are you sure you want to delete the address?',
 ];

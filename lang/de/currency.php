@@ -22,4 +22,5 @@ return [
     'symbol_right'   => 'rechtes Symbol',
     'thousand_point' => ',',
     'value'          => 'Wechselkurswert',
+    'error_code'     => 'Der Währungscode existiert bereits.',
 ];

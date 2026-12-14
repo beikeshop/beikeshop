@@ -14,6 +14,8 @@
   <script src="{{ asset('vendor/layer/3.5.1/layer.js') }}"></script>
   <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('vendor/cookie/js.cookie.min.js') }}"></script>
+  @stack('scripts-before-alpine')
+  <script defer src="{{ asset('vendor/alpinejs/alpine.min.js') }}"></script>
   <link href="{{ mix('/build/beike/admin/css/bootstrap.css') }}" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('vendor/element-ui/index.css') }}">
   @if (locale() != 'zh_cn')
@@ -172,5 +174,10 @@
 
   @stack('footer')
   @hook('admin.master.footer')
+
+  <!-- AI Chat Widget -->
+  @if (system_setting('base.ai_enabled_admin', 1) && ($aiUser = current_user()) && ($aiUser->is_root || $aiUser->can('ai_agent_admin')))
+    <x-ai-chat-widget />
+  @endif
 </body>
 </html>

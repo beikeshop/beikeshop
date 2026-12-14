@@ -36,5 +36,6 @@ return [
 
     'cannot_delete_root'     => '루트 계정 삭제 불가',
     'error_email'            => '정확한 이메일 양식을 입력하세요',
+    'user_agent'         => 'User-Agent (브라우저 식별자)',
     'confirm_delete_address' => '주소를 삭제하시겠습니까?',
 ];

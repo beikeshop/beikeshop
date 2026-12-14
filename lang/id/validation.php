@@ -126,6 +126,7 @@ return [
     'uploaded'             => ':attribute Upload gagal.',
     'url'                  => ':attribute Format tidak valid.',
     'uuid'                 => ':attribute Itu harus menjadi salah satu yang efektif UUID。',
+    'captcha'              => ':attribute tidak benar.',
 
     /*
     |--------------------------------------------------------------------------

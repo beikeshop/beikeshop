@@ -215,7 +215,7 @@ class CartService
         if ($customerId) {
             $builder = CartProduct::query()->where('customer_id', $customerId);
         } else {
-            $builder = CartProduct::query()->orWhere('session_id', get_session_id());
+            $builder = CartProduct::query()->where('session_id', get_session_id());
         }
         $builder->where('id', $cartId)
             ->delete();

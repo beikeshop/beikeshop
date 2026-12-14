@@ -2,10 +2,18 @@
 
 namespace Database\Factories;
 
+use Beike\Models\ProductSku;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProductSkuFactory extends Factory
 {
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var class-string<ProductSku>
+     */
+    protected $model = ProductSku::class;
+
     /**
      * Define the model's default state.
      *
@@ -15,7 +23,7 @@ class ProductSkuFactory extends Factory
     {
         return [
             'product_id' => 0,
-            'image' => '',
+            'images' => [],
             'model' => $this->faker->isbn10(),
             'sku' => $this->faker->isbn10(),
             'price' => $this->faker->numberBetween(10, 100),

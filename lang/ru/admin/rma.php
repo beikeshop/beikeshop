@@ -29,4 +29,5 @@ return [
     'sale_price'        => 'сто',
     'service_type'      => 'Тип Обслуживания',
     'update_status'     => 'обновить состояние',
+    'notify'            => 'Уведомить клиента',
 ];

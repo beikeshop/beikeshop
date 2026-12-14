@@ -2,6 +2,7 @@
 
 namespace Beike\Models;
 
+use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -20,6 +21,14 @@ class Product extends Base
     ];
 
     protected $appends = ['image'];
+
+    /**
+     * Create a new factory instance for the model.
+     */
+    protected static function newFactory(): ProductFactory
+    {
+        return ProductFactory::new();
+    }
 
     public function categories()
     {

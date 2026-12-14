@@ -30,6 +30,7 @@ class ProductResource extends JsonResource
             'name'            => $this->description->name ?? '',
             'model'           => $masterSku->model        ?? null,
             'quantity'        => $masterSku->quantity     ?? null,
+            'sales'           => (int) ($this->sales_count ?? $this->sales ?? 0),
             'price_formatted' => currency_format($masterSku->price ?? 0),
             'active'          => $this->active,
             'position'        => $this->position,

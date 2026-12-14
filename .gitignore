@@ -23,5 +23,21 @@ yarn-error.log
 /.vscode
 mix-manifest.json
 dist
-/beike/ShopAPI
 /.claude/
+
+
+# Laravel Boost
+.mcp.json
+boost.json
+/.ai
+
+# Git Worktrees
+.worktrees/
+.gstack/
+.codeartsdoer/
+.omm/
+.phpunit.cache/
+.cursor/
+.reasonix/
+.trae/
+reasonix.toml

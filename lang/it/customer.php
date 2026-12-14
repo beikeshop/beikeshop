@@ -14,6 +14,7 @@ return [
     'approved'       => 'Oggetto dell\'audit',
     'customer_group' => 'gruppo di utenti',
     'email'          => 'Email',
+'ip'              => 'IP di registrazione',
     'from'           => 'fonte registrata',
     'name'           => 'Nome',
     'pending'        => 'Da esaminare',

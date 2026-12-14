@@ -14,6 +14,7 @@ return [
     'approved'       => '已審覈',
     'customer_group' => '用戶組',
     'email'          => 'Email',
+'ip'              => '註冊IP',
     'from'           => '註冊來源',
     'name'           => '姓名',
     'pending'        => '待審覈',

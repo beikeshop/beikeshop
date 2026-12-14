@@ -89,6 +89,12 @@ Route::prefix($adminName)
                 Route::middleware('can:countries_update')->put('countries/{id}', [Controllers\CountryController::class, 'update'])->name('countries.update');
                 Route::middleware('can:countries_delete')->delete('countries/{id}', [Controllers\CountryController::class, 'destroy'])->name('countries.destroy');
 
+                // 大洲
+                Route::middleware('can:continents_index')->get('continents', [Controllers\ContinentController::class, 'index'])->name('continents.index');
+                Route::middleware('can:continents_create')->post('continents', [Controllers\ContinentController::class, 'store'])->name('continents.store');
+                Route::middleware('can:continents_update')->put('continents/{id}', [Controllers\ContinentController::class, 'update'])->name('continents.update');
+                Route::middleware('can:continents_delete')->delete('continents/{id}', [Controllers\ContinentController::class, 'destroy'])->name('continents.destroy');
+
                 // 省份
                 Route::middleware('can:zones_index')->get('zones', [Controllers\ZoneController::class, 'index'])->name('zones.index');
                 Route::middleware('can:zones_create')->post('zones', [Controllers\ZoneController::class, 'store'])->name('zones.store');
@@ -293,6 +299,8 @@ Route::prefix($adminName)
                 Route::middleware('can:settings_index')->get('settings/express', [Controllers\SettingController::class, 'expressSettings'])->name('settings.express');
                 Route::middleware('can:settings_index')->get('settings/mail', [Controllers\SettingController::class, 'mailSettings'])->name('settings.mail');
                 Route::middleware('can:settings_index')->get('settings/system_authorization', [Controllers\SettingController::class, 'systemAuthorizationSettings'])->name('settings.system_authorization');
+                Route::middleware('can:settings_index')->get('settings/ai', [Controllers\SettingController::class, 'aiSettings'])->name('settings.ai');
+                Route::middleware('can:settings_index')->get('settings/ucp_auth', [Controllers\SettingController::class, 'ucpAuthSettings'])->name('settings.ucp_auth');
                 Route::middleware('can:settings_update')->post('settings', [Controllers\SettingController::class, 'store'])->name('settings.store');
                 Route::middleware('can:settings_update')->put('settings/values', [Controllers\SettingController::class, 'updateValues'])->name('settings.update_values');
                 Route::middleware('can:settings_update')->post('settings/store_token', [Controllers\SettingController::class, 'storeDeveloperToken'])->name('settings.store_token');
@@ -337,5 +345,37 @@ Route::prefix($adminName)
                 Route::middleware('can:admin_roles_show')->get('admin_roles/{role_id}/edit', [Controllers\AdminRoleController::class, 'edit'])->name('admin_roles.edit');
                 Route::middleware('can:admin_roles_update')->put('admin_roles/{role_id}', [Controllers\AdminRoleController::class, 'update'])->name('admin_roles.update');
                 Route::middleware('can:admin_roles_delete')->delete('admin_roles/{role_id}', [Controllers\AdminRoleController::class, 'destroy'])->name('admin_roles.destroy');
+
+                // AI Chat 路由（已弃用：请使用 beike/Ai/Routes/admin.php 中的 ai.* 路由）
+                Route::prefix('ai-chat')
+                    ->name('ai_chat.')
+                    ->middleware('can:ai_agent_admin,web_admin')
+                    ->group(function () {
+                        Route::get('/', [\Beike\Ai\Http\Controllers\Admin\AiPageController::class, 'index'])->name('index');
+                        Route::get('/scene-config', fn () => redirect()->route(admin_name() . '.ai.scene-config'))->name('scene_config');
+                        Route::get('/history', fn () => redirect()->route(admin_name() . '.ai.history'))->name('history');
+                        Route::post('/send', [\Beike\Ai\Http\Controllers\Admin\AiConversationController::class, 'sendMessage'])
+                            ->middleware('can:ai_session_create,web_admin')
+                            ->name('send');
+                        Route::post('/stream', [\Beike\Ai\Http\Controllers\Admin\AiConversationController::class, 'streamMessage'])
+                            ->middleware('can:ai_session_create,web_admin')
+                            ->name('stream');
+                        Route::delete('/history/clear', [\Beike\Ai\Http\Controllers\Admin\AiConversationController::class, 'clearHistory'])
+                            ->middleware('can:ai_session_delete,web_admin')
+                            ->name('history.clear');
+                        Route::get('/conversation/{conversationId}/messages', [\Beike\Ai\Http\Controllers\Admin\AiConversationController::class, 'getConversationMessages'])->name('conversation.messages');
+                        Route::get('/products/card', [\Beike\Ai\Http\Controllers\Admin\AiPageController::class, 'renderProductCard'])->name('products.card');
+                    });
+
+                // AI Agent API 路由（抽屉组件内部调用，已弃用：请使用 ai.notifications / ai.widget.*）
+                Route::prefix('ai-agent')
+                    ->name('ai_agent.')
+                    ->middleware('can:ai_agent_admin,web_admin')
+                    ->group(function () {
+                        Route::get('/notifications', [\Beike\Ai\Http\Controllers\Admin\AiPageController::class, 'notifications'])->name('notifications');
+                        Route::get('/settings', [\Beike\Ai\Http\Controllers\Admin\AiConfigController::class, 'getSettings'])->name('settings.get');
+                        Route::post('/settings/save', [\Beike\Ai\Http\Controllers\Admin\AiConfigController::class, 'saveSettings'])->name('settings.save');
+                        Route::get('/providers', [\Beike\Ai\Http\Controllers\Admin\AiConfigController::class, 'getProviders'])->name('providers');
+                    });
             });
     });
