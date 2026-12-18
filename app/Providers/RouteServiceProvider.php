@@ -59,5 +59,23 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(600)->by(optional($request->user())->id ?: $request->ip());
         });
+
+        RateLimiter::for('password-reset-send', fn (Request $request) => [
+            Limit::perMinute(10)->by($request->route()->getName() . ':ip:' . $request->ip()),
+            Limit::perMinute(1)->by($this->passwordResetAccountKey($request)),
+        ]);
+
+        RateLimiter::for('password-reset-verify', fn (Request $request) => [
+            Limit::perMinute(30)->by($request->route()->getName() . ':ip:' . $request->ip()),
+            Limit::perMinutes(10, 15)->by($this->passwordResetAccountKey($request)),
+        ]);
+    }
+
+    private function passwordResetAccountKey(Request $request): string
+    {
+        $email = $request->input('email');
+        $email = is_string($email) ? strtolower(trim($email)) : '';
+
+        return $request->route()->getName() . ':account:' . hash('sha256', $email);
     }
 }

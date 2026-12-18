@@ -13,6 +13,7 @@
 namespace Beike\Mail;
 
 use Beike\Models\Order;
+use Beike\Shop\Services\OrderAuthorizationService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -45,6 +46,9 @@ class CustomerNewOrder extends Mailable implements ShouldQueue
         $orderLocale = $this->order->locale;
         App::setLocale($orderLocale);
 
-        return $this->view('mails.order_new', ['order' => $this->order]);
+        return $this->view('mails.order_new', [
+            'order'     => $this->order,
+            'order_url' => OrderAuthorizationService::mailOrderUrl($this->order),
+        ]);
     }
 }

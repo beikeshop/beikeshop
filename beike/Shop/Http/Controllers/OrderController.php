@@ -12,21 +12,26 @@
 
 namespace Beike\Shop\Http\Controllers;
 
-use Beike\Models\Order;
+use Beike\Repositories\OrderRepo;
+use Beike\Shop\Services\OrderAuthorizationService;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-    public function show(Request $request, int $number)
+    public function show(Request $request, string $number)
     {
-        $email = trim($request->get('email'));
-        if (empty($email)) {
-            return null;
-        }
+        $order = OrderRepo::getOrderByNumber($number);
+        abort_if($order === null, 404);
 
-        $order = Order::query()->where('number', $number)->where('email', $email)->firstOrFail();
-        $data  = hook_filter('order.show.data', ['order' => $order, 'html_items' => []]);
+        $canManageOrder = OrderAuthorizationService::canManageWebOrder($order);
+        abort_unless($canManageOrder || (! $order->customer_id && $request->hasValidRelativeSignature()), 404);
 
-        return view('order_info', $data);
+        $data                   = hook_filter('order.show.data', ['order' => $order, 'html_items' => []]);
+        $data['canManageOrder'] = $canManageOrder;
+
+        return response()->view('order_info', $data, 200, [
+            'Cache-Control'   => 'private, no-store',
+            'Referrer-Policy' => 'no-referrer',
+        ]);
     }
 }

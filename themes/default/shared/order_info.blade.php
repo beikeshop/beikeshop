@@ -8,14 +8,16 @@
   <div class="card-header d-flex align-items-center justify-content-between">
     <h6 class="card-title">{{ __('shop/account/order_info.order_details') }}</h6>
     <div>
-      @if ($order->status == 'unpaid')
-        <a href="{{ shop_route('orders.pay', ['number' => $order->number, 'email' => request('email')]) }}" class="btn btn-primary btn-sm nowrap">{{ __('shop/account/order_info.to_pay') }}</a>
-      @endif
-      @if ($order->status == 'unpaid' || $order->status == 'paid')
-        <button class="btn btn-outline-secondary btn-sm cancel-order" type="button">{{ __('shop/account/order_info.cancel') }}</button>
-      @endif
-      @if ($order->status == 'shipped')
-        <button class="btn btn-primary btn-sm shipped-ed" type="button">{{ __('shop/account/order_info.confirm_receipt') }}</button>
+      @if ($canManageOrder ?? true)
+        @if ($order->status == 'unpaid')
+          <a href="{{ shop_route('orders.pay', $order->number) }}" class="btn btn-primary btn-sm nowrap">{{ __('shop/account/order_info.to_pay') }}</a>
+        @endif
+        @if ($order->status == 'unpaid' || $order->status == 'paid')
+          <button class="btn btn-outline-secondary btn-sm cancel-order" type="button">{{ __('shop/account/order_info.cancel') }}</button>
+        @endif
+        @if ($order->status == 'shipped')
+          <button class="btn btn-primary btn-sm shipped-ed" type="button">{{ __('shop/account/order_info.confirm_receipt') }}</button>
+        @endif
       @endif
       @hook('account.order.info.order_details.top.btns')
     </div>
@@ -179,7 +181,7 @@
             </div>
           </div>
         </div>
-        @if ($order->status == 'completed')
+        @if (($canManageOrder ?? true) && $order->status == 'completed')
           <a href="{{ shop_route('account.rma.create', [$product->id]) }}" style="white-space: nowrap;"
             class="btn btn-outline-primary btn-sm">{{ __('shop/account/order_info.apply_after_sales') }}</a>
         @endif
@@ -291,14 +293,14 @@
 @push('add-scripts')
   <script>
     $('.shipped-ed').click(function(event) {
-      $http.post('orders/{{ $order->number }}/complete', {email: @json(request('email'))}).then((res) => {
+      $http.post('orders/{{ $order->number }}/complete').then((res) => {
         layer.msg(res.message)
         window.location.reload()
       })
     });
 
     $('.cancel-order').click(function(event) {
-      $http.post('orders/{{ $order->number }}/cancel', {email: @json(request('email'))}).then((res) => {
+      $http.post('orders/{{ $order->number }}/cancel').then((res) => {
         layer.msg(res.message)
         window.location.reload()
       })

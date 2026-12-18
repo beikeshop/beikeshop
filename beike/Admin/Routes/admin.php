@@ -13,8 +13,8 @@ Route::prefix($adminName)
         Route::post('login', [Controllers\LoginController::class, 'store'])->name('login.store');
 
         Route::get('forgotten', [ForgottenController::class, 'index'])->name('forgotten.index');
-        Route::post('forgotten/send_code', [ForgottenController::class, 'sendVerifyCode'])->name('forgotten.send_code');
-        Route::post('forgotten/password', [ForgottenController::class, 'changePassword'])->name('forgotten.password');
+        Route::post('forgotten/send_code', [ForgottenController::class, 'sendVerifyCode'])->name('forgotten.send_code')->middleware('throttle:password-reset-send');
+        Route::post('forgotten/password', [ForgottenController::class, 'changePassword'])->name('forgotten.password')->middleware('throttle:password-reset-verify');
 
         Route::middleware('admin_auth:' . \Beike\Models\AdminUser::AUTH_GUARD)
             ->group(function () {

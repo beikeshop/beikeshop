@@ -47,7 +47,8 @@ class ForgottenController
      */
     public function changePassword(ForgottenRequest $request)
     {
-        UserService::verifyAndChangePassword($request->get('code'), $request->get('email'), $request->get('password'));
+        $data = $request->validated();
+        UserService::verifyAndChangePassword($data['code'], $data['email'], $data['password']);
 
         return json_success(trans('common.updated_success'));
     }

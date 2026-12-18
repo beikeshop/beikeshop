@@ -12,10 +12,11 @@
 
 namespace Beike\Admin\Services;
 
+use Beike\Models\AdminUser;
+use Beike\Repositories\AdminUserTokenRepo;
 use Beike\Repositories\UserRepo;
-use Beike\Repositories\VerifyCodeRepo;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
+use Beike\Services\PasswordResetService;
+use Illuminate\Validation\ValidationException;
 
 class UserService
 {
@@ -26,17 +27,9 @@ class UserService
      */
     public static function sendVerifyCodeForForgotten($email)
     {
-        $code = str_pad(mt_rand(10, 999999), 6, '0', STR_PAD_LEFT);
-
-        VerifyCodeRepo::deleteByAccount($email);
-        VerifyCodeRepo::create([
-            'account' => $email,
-            'code'    => $code,
-        ]);
-
-        Log::info("找回密码验证码：{$code}");
-
-        UserRepo::findByEmail($email)->notifyVerifyCodeForForgotten($code);
+        $user = UserRepo::findByEmail($email);
+        $code = PasswordResetService::issueCode($user, AdminUser::AUTH_GUARD);
+        $user->notifyVerifyCodeForForgotten($code);
     }
 
     /**
@@ -48,23 +41,20 @@ class UserService
      */
     public static function verifyAndChangePassword($code, $account, $password)
     {
-        $verifyCode = VerifyCodeRepo::findByAccount($account);
-        if ($verifyCode->created_at->addMinutes(10) < Carbon::now()) {
-            $verifyCode->delete();
-
-            throw new \Exception(trans('admin/user.verify_code_expired'));
-        }
-
-        if (! is_string($code) || ! hash_equals((string) $verifyCode->code, $code)) {
-            throw new \Exception(trans('admin/user.verify_code_error'));
-        }
-
         $user = UserRepo::findByEmail($account);
         if (! $user) {
-            throw new \Exception(trans('admin/user.account_not_exist'));
+            throw ValidationException::withMessages(['code' => trans('admin/user.verify_code_expired')]);
         }
 
-        UserRepo::update($user, ['password' => $password]);
-        $verifyCode->delete();
+        PasswordResetService::reset(
+            $user,
+            AdminUser::AUTH_GUARD,
+            $code,
+            'admin/user',
+            function (AdminUser $user) use ($password) {
+                UserRepo::update($user, ['password' => $password]);
+                AdminUserTokenRepo::updateTokensByUser($user, []);
+            },
+        );
     }
 }

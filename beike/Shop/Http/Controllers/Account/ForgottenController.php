@@ -48,7 +48,8 @@ class ForgottenController
      */
     public function changePassword(ForgottenRequest $request): JsonResponse
     {
-        AccountService::verifyAndChangePassword($request->get('code'), $request->get('email'), $request->get('password'));
+        $data = $request->validate(['email' => 'required|email:rfc']);
+        AccountService::verifyAndChangePassword($request->validated('code'), $data['email'], $request->validated('password'));
 
         return json_success(trans('shop/forgotten.password_updated'));
     }

@@ -14,9 +14,8 @@ namespace Beike\Shop\Services;
 
 use Beike\Models\Customer;
 use Beike\Repositories\CustomerRepo;
-use Beike\Repositories\VerifyCodeRepo;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Log;
+use Beike\Services\PasswordResetService;
+use Illuminate\Validation\ValidationException;
 
 class AccountService
 {
@@ -37,9 +36,9 @@ class AccountService
         if ($data['email'] ?? '') {
             $data['name'] = substr($data['email'], 0, strrpos($data['email'], '@'));
         }
-        $data['avatar'] = $data['avatar'] ?? '';
-        $data['active'] = 1;
-        $data['ip']          = $data['ip'] ?? '';
+        $data['avatar']      = $data['avatar'] ?? '';
+        $data['active']      = 1;
+        $data['ip']          = $data['ip']         ?? '';
         $data['user_agent']  = $data['user_agent'] ?? '';
 
         if ($customerApproved) {
@@ -66,17 +65,9 @@ class AccountService
      */
     public static function sendVerifyCodeForForgotten($email, $type)
     {
-        $code = str_pad(mt_rand(10, 999999), 6, '0', STR_PAD_LEFT);
-
-        VerifyCodeRepo::deleteByAccount($email);
-        VerifyCodeRepo::create([
-            'account' => $email,
-            'code'    => $code,
-        ]);
-
-        Log::info("找回密码验证码：{$code}");
-
-        Customer::query()->where('email', $email)->firstOrFail()->notifyVerifyCodeForForgotten($code);
+        $customer = Customer::query()->where('email', $email)->firstOrFail();
+        $code     = PasswordResetService::issueCode($customer, Customer::AUTH_GUARD);
+        $customer->notifyVerifyCodeForForgotten($code);
     }
 
     /**
@@ -90,28 +81,27 @@ class AccountService
      */
     public static function verifyAndChangePassword($code, $account, $password, string $type = 'email')
     {
-        $verifyCode = VerifyCodeRepo::findByAccount($account);
-        if ($verifyCode->created_at->addMinutes(10) < Carbon::now()) {
-            $verifyCode->delete();
-
-            throw new \Exception(trans('shop/account.verify_code_expired'));
-        }
-
-        if (! is_string($code) || ! hash_equals((string) $verifyCode->code, $code)) {
-            throw new \Exception(trans('shop/account.verify_code_error'));
-        }
-
-        if ($type == 'email') {
-            $customer = CustomerRepo::findByEmail($account);
-            if (! $customer) {
-                throw new \Exception(trans('shop/account.account_not_exist'));
-            }
-        } elseif ($type == 'telephone') {
+        if ($type === 'telephone') {
             throw new \Exception('暂不支持手机号码找回密码');
-        } else {
+        }
+        if ($type !== 'email') {
             throw new \Exception('找回密码类型错误');
         }
-        CustomerRepo::update($customer, ['password' => $password]);
-        $verifyCode->delete();
+
+        $customer = CustomerRepo::findByEmail($account);
+        if (! $customer) {
+            throw ValidationException::withMessages(['code' => trans('shop/account.verify_code_expired')]);
+        }
+
+        PasswordResetService::reset(
+            $customer,
+            Customer::AUTH_GUARD,
+            $code,
+            'shop/account',
+            function (Customer $customer) use ($password) {
+                CustomerRepo::update($customer, ['password' => $password]);
+                $customer->update(['last_password_changed_at' => now()]);
+            },
+        );
     }
 }

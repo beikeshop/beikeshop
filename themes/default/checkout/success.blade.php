@@ -24,7 +24,7 @@
               @if (current_customer())
                 <a class="btn btn-sm btn-primary" href="{{ shop_route('account.order.show', $order->number) }}">{{ __('common.view_more') }}</a>
                 @else
-                <a class="btn btn-sm btn-primary" href="{{ shop_route('orders.show', ['number' => $order->number, 'email' => $order->email]) }}">{{ __('common.view_more') }}</a>
+                <a class="btn btn-sm btn-primary" href="{{ shop_route('orders.show', $order->number) }}">{{ __('common.view_more') }}</a>
               @endif
             </div>
             <div class="card-body">

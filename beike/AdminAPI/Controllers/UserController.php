@@ -16,6 +16,6 @@ class UserController
 {
     public function me()
     {
-        return registry('admin_user');
+        return registry('admin_user')->makeHidden('password');
     }
 }

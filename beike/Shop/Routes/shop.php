@@ -58,8 +58,8 @@ Route::prefix('/')
 
         Route::post('files', [FileController::class, 'store'])->name('file.store');
         Route::get('forgotten', [ForgottenController::class, 'index'])->name('forgotten.index');
-        Route::post('forgotten/send_code', [ForgottenController::class, 'sendVerifyCode'])->name('forgotten.send_code');
-        Route::post('forgotten/password', [ForgottenController::class, 'changePassword'])->name('forgotten.password');
+        Route::post('forgotten/send_code', [ForgottenController::class, 'sendVerifyCode'])->name('forgotten.send_code')->middleware('throttle:password-reset-send');
+        Route::post('forgotten/password', [ForgottenController::class, 'changePassword'])->name('forgotten.password')->middleware('throttle:password-reset-verify');
 
         Route::get('lang/{lang}', [LanguageController::class, 'index'])->name('lang.switch');
 
@@ -67,7 +67,7 @@ Route::prefix('/')
         Route::post('login', [LoginController::class, 'store'])->name('login.store');
         Route::get('logout', [LogoutController::class, 'index'])->name('logout');
 
-        Route::get('orders/{number}', [\Beike\Shop\Http\Controllers\OrderController::class, 'show'])->name('orders.show');
+        Route::get('orders/{number}', [\Beike\Shop\Http\Controllers\OrderController::class, 'show'])->name('orders.show')->whereNumber('number');
 
         Route::get('page_categories', [PageCategoryController::class, 'home'])->name('page_categories.home');
         Route::get('page_categories/{page_category}', [PageCategoryController::class, 'show'])->name('page_categories.show');

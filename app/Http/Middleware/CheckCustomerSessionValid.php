@@ -14,7 +14,7 @@ class CheckCustomerSessionValid
         $customer = current_customer();
 
         if ($customer) {
-            if ($customer->last_password_changed_at && session('login_at') < strtotime($customer->last_password_changed_at)) {
+            if ($customer->last_password_changed_at && session('login_at') <= strtotime($customer->last_password_changed_at)) {
                 Auth::guard(Customer::AUTH_GUARD)->logout();
 
                 if (Str::startsWith($request->path(), 'account')) {

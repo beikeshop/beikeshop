@@ -24,6 +24,7 @@ class ForgottenRequest extends FormRequest
     public function rules()
     {
         return [
+            'email'    => 'required|email:rfc',
             'code'     => ['required', 'string', 'regex:/^[0-9]{6}$/D'],
             'password' => 'required|confirmed',
         ];
