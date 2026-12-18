@@ -76,6 +76,16 @@ class AdminServiceProvider extends ServiceProvider
         $inConsole      = $this->app->runningInConsole();
         $isAdminRequest = Str::startsWith($uri, "/{$adminName}");
 
+        Config::set('filesystems.disks.catalog', [
+            'driver' => 'local',
+            'root'   => catalog_path(),
+        ]);
+
+        Config::set('filesystems.disks.upload', [
+            'driver' => 'local',
+            'root'   => public_path('upload'),
+        ]);
+
         // 仅在控制台或后台请求时加载以下逻辑
         if ($inConsole || $isAdminRequest) {
             $this->mergeConfigFrom(__DIR__ . '/../../Config/beike.php', 'beike');
@@ -90,16 +100,6 @@ class AdminServiceProvider extends ServiceProvider
             });
 
             $this->loadAdminViewComponents();
-
-            Config::set('filesystems.disks.catalog', [
-                'driver' => 'local',
-                'root'   => catalog_path(),
-            ]);
-
-            Config::set('filesystems.disks.upload', [
-                'driver' => 'local',
-                'root'   => public_path('upload'),
-            ]);
 
             $this->loadDesignComponents();
         }
