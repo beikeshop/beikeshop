@@ -243,6 +243,8 @@ class ProductController extends Controller
     {
         ProductRepo::updateStatusByIds($request->get('ids'), $request->get('status'));
 
+        hook_action('admin.product.update_status.after', $request->get('ids'));
+
         return json_success(trans('common.updated_success'), []);
     }
 
