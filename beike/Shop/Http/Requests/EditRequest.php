@@ -25,7 +25,7 @@ class EditRequest extends FormRequest
     public function rules()
     {
         return [
-            'name'     => 'required|string|min:2|max:16',
+            'name'     => 'required|string|min:2|max:32',
             'email'    => ['required', 'email:rfc',
                 function ($attribute, $value, $fail) {
                     if (Customer::where('email', $value)->where('id', '<>', current_customer()->id)->exists()) {
