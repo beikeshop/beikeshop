@@ -42,21 +42,14 @@ class OrderAnalyticsTool extends BaseTool
 
         $dateRange = $this->getDateRange($period);
 
-        $result     = [];
-        $orderCount = null;
+        $result = [];
 
         if ($metric === 'all' || $metric === 'orders') {
-            $result['order_count'] = $orderCount = $this->getOrderCount($dateRange);
+            $result['order_count'] = $this->getOrderCount($dateRange);
         }
 
         if ($metric === 'all' || $metric === 'sales') {
-            $result['total_amount'] = $this->getTotalSales($dateRange);
-            if ($orderCount === null) {
-                $orderCount = $this->getOrderCount($dateRange);
-            }
-            $result['average_order_value'] = $orderCount > 0
-                ? round($result['total_amount'] / $orderCount, 2)
-                : 0;
+            $result += $this->getSalesStats($dateRange);
         }
 
         if ($metric === 'all' || $metric === 'conversion_rate') {
@@ -97,14 +90,23 @@ class OrderAnalyticsTool extends BaseTool
         ])->count();
     }
 
-    private function getTotalSales(array $dateRange): float
+    private function getSalesStats(array $dateRange): array
     {
-        return Order::whereBetween('created_at', [
+        $sales = Order::whereBetween('created_at', [
             $dateRange['start'],
             $dateRange['end'],
         ])
             ->whereIn('status', ['paid', 'shipped', 'completed'])
-            ->sum('total');
+            ->selectRaw('COALESCE(SUM(total), 0) as total_amount, COUNT(*) as order_count')
+            ->toBase()
+            ->first();
+
+        return [
+            'total_amount'        => (float) $sales->total_amount,
+            'average_order_value' => $sales->order_count > 0
+                ? round($sales->total_amount / $sales->order_count, 2)
+                : 0,
+        ];
     }
 
     private function getConversionRate(string $period): array
