@@ -100,11 +100,7 @@ class CardComponent extends BaseComponent {
         }
 
         if (typeof value === 'string') {
-            const displayValue = this.humanizeValue(key, value);
-            if (this.looksLikeHtml(displayValue) || /&lt;|&gt;/.test(displayValue)) {
-                return displayValue;
-            }
-            return this.escapeHtml(displayValue);
+            return this.escapeHtml(this.humanizeValue(key, value));
         }
 
         if (typeof value === 'number' || typeof value === 'boolean') {

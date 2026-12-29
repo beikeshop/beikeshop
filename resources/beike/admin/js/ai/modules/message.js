@@ -567,6 +567,11 @@ function createAiAgentMessageModule() {
                 return html || '';
             }
 
+            // 通用卡片的字段按纯文本转义，不能再还原成 HTML。
+            if (html.includes('<div class="message-card">') || html.includes('<div class="ai-card">')) {
+                return html;
+            }
+
             let repaired = html;
 
             // 先处理双重转义（例如 &amp;lt;div&amp;gt;）
@@ -598,11 +603,9 @@ function createAiAgentMessageModule() {
                 .replace(/&#039;/g, "'")
                 .replace(/&nbsp;/g, ' ');
 
-            // 第三步：过滤危险属性（保留列表翻页 onclick）
+            // 第三步：过滤危险属性
             repaired = repaired
-                .replace(/\s+on\w+\s*=\s*["'][^"']*["']/gi, (match) => (
-                    /handleListPaginationAction/.test(match) ? match : ''
-                ))
+                .replace(/\s+on\w+\s*=\s*["'][^"']*["']/gi, '')
                 .replace(/\s+href\s*=\s*["']javascript:[^"']*["']/gi, '');  // 移除 javascript: 协议
 
             // 第四步：为描述中的 img 添加懒加载和错误 fallback（但保留原有的 ai-product-card__image 等类名）
@@ -647,10 +650,6 @@ function createAiAgentMessageModule() {
                 control.className = btnClass;
                 control.setAttribute('data-page', String(page));
                 control.textContent = label;
-                control.setAttribute(
-                    'onclick',
-                    'if(window.aiAgentDrawerInstance){window.aiAgentDrawerInstance.handleListPaginationAction(this);}return false;'
-                );
                 return control;
             };
 
@@ -795,6 +794,7 @@ function createAiAgentMessageModule() {
                         return;
                     }
 
+                    Array.from(node.childNodes).forEach(walk);
                     while (node.firstChild) {
                         node.parentNode?.insertBefore(node.firstChild, node);
                     }
@@ -807,12 +807,7 @@ function createAiAgentMessageModule() {
                     const value = attr.value || '';
 
                     if (name.startsWith('on')) {
-                        const keepListPaginationHandler = allowListCardHtml
-                            && name === 'onclick'
-                            && /handleListPaginationAction/.test(value);
-                        if (!keepListPaginationHandler) {
-                            node.removeAttribute(attr.name);
-                        }
+                        node.removeAttribute(attr.name);
                         return;
                     }
 
@@ -1022,11 +1017,7 @@ function createAiAgentMessageModule() {
             }
 
             if (typeof value === 'string') {
-                const displayValue = this.humanizeFieldValue(key, value);
-                if (/<[a-z][\s\S]*>/i.test(displayValue)) {
-                    return displayValue;
-                }
-                return this.escapeHtml(displayValue);
+                return this.escapeHtml(this.humanizeFieldValue(key, value));
             }
 
             if (typeof value === 'number' || typeof value === 'boolean') {
