@@ -53,7 +53,7 @@ class OrderAnalyticsTool extends BaseTool
         }
 
         if ($metric === 'all' || $metric === 'conversion_rate') {
-            $result['conversion_rate'] = $this->getConversionRate($period);
+            $result['conversion_rate'] = $this->getConversionRate($dateRange);
         }
 
         $result['period']     = $period;
@@ -109,25 +109,15 @@ class OrderAnalyticsTool extends BaseTool
         ];
     }
 
-    private function getConversionRate(string $period): array
+    private function getConversionRate(array $dateRange): array
     {
-        try {
-            $dashboardService = new DashboardService;
-            $stats            = $dashboardService->getBasicStats($period);
-
-            $visitorToPurchase = $stats['conversion']['visitor-to-purchase']['rate'] ?? 0;
-            $visitorToCart     = $stats['conversion']['visitor-to-cart']['rate']     ?? 0;
-            $cartToPurchase    = $stats['conversion']['cart-to-purchase']['rate']    ?? 0;
-        } catch (\Throwable) {
-            $visitorToPurchase = 0;
-            $visitorToCart     = 0;
-            $cartToPurchase    = 0;
-        }
+        $dashboardService = new DashboardService;
+        $rates            = $dashboardService->getConversionRates([$dateRange['start'], $dateRange['end']]);
 
         return [
-            'visitor_to_purchase' => $visitorToPurchase,
-            'visitor_to_cart'     => $visitorToCart,
-            'cart_to_purchase'    => $cartToPurchase,
+            'visitor_to_purchase' => $rates['visitor-to-purchase'],
+            'visitor_to_cart'     => $rates['visitor-to-cart'],
+            'cart_to_purchase'    => $rates['cart-to-purchase'],
         ];
     }
 }

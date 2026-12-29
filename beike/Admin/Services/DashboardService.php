@@ -91,6 +91,15 @@ class DashboardService
         });
     }
 
+    public function getConversionRates(array $dateRange): array
+    {
+        return $this->calculateConversionRates(
+            $this->countDistinctVisitors($dateRange),
+            $this->countCartCustomers($dateRange),
+            $this->countPurchaseCustomers($dateRange),
+        );
+    }
+
     /**
      * 获取趋势数据
      */
@@ -1225,14 +1234,8 @@ class DashboardService
      */
     private function getCartStats(array $dateRange, array $previousDateRange): array
     {
-        // 使用订单的customer_id去重统计下单的独立用户数量
-        $current = Order::whereBetween('created_at', $dateRange)
-            ->distinct('customer_id')
-            ->count();
-
-        $previous = Order::whereBetween('created_at', $previousDateRange)
-            ->distinct('customer_id')
-            ->count();
+        $current  = $this->countCartCustomers($dateRange);
+        $previous = $this->countCartCustomers($previousDateRange);
 
         $percentage = $this->calculatePercentage($current, $previous);
 
@@ -1249,15 +1252,8 @@ class DashboardService
      */
     private function getPurchaseStats(array $dateRange, array $previousDateRange): array
     {
-        $current = Order::whereBetween('created_at', $dateRange)
-            ->whereIn('status', StateMachineService::getValidStatuses())
-            ->distinct('customer_id')
-            ->count();
-
-        $previous = Order::whereBetween('created_at', $previousDateRange)
-            ->whereIn('status', StateMachineService::getValidStatuses())
-            ->distinct('customer_id')
-            ->count();
+        $current  = $this->countPurchaseCustomers($dateRange);
+        $previous = $this->countPurchaseCustomers($previousDateRange);
 
         $percentage = $this->calculatePercentage($current, $previous);
 
@@ -1274,28 +1270,30 @@ class DashboardService
      */
     private function getConversionStats(array $visitorStats, array $cartStats, array $purchaseStats): array
     {
-        $types = [
-            'visitor-to-purchase' => [
-                'rate'          => $visitorStats['current']           > 0 ? round(($purchaseStats['current'] / $visitorStats['current']) * 100, 1) : 0,
-                'previous_rate' => $visitorStats['previous']          > 0 ? round(($purchaseStats['previous'] / $visitorStats['previous']) * 100, 1) : 0,
-            ],
-            'visitor-to-cart' => [
-                'rate'          => $visitorStats['current']           > 0 ? round(($cartStats['current'] / $visitorStats['current']) * 100, 1) : 0,
-                'previous_rate' => $visitorStats['previous']          > 0 ? round(($cartStats['previous'] / $visitorStats['previous']) * 100, 1) : 0,
-            ],
-            'cart-to-purchase' => [
-                'rate'          => $cartStats['current']           > 0 ? round(($purchaseStats['current'] / $cartStats['current']) * 100, 1) : 0,
-                'previous_rate' => $cartStats['previous']          > 0 ? round(($purchaseStats['previous'] / $cartStats['previous']) * 100, 1) : 0,
-            ],
-        ];
+        $current  = $this->calculateConversionRates($visitorStats['current'], $cartStats['current'], $purchaseStats['current']);
+        $previous = $this->calculateConversionRates($visitorStats['previous'], $cartStats['previous'], $purchaseStats['previous']);
 
-        foreach ($types as $key => &$type) {
-            $change         = $type['rate'] - $type['previous_rate'];
-            $type['change'] = round($change, 1);
-            $type['trend']  = $change >= 0 ? 'up' : 'down';
+        $types = [];
+        foreach ($current as $key => $rate) {
+            $change      = $rate - $previous[$key];
+            $types[$key] = [
+                'rate'          => $rate,
+                'previous_rate' => $previous[$key],
+                'change'        => round($change, 1),
+                'trend'         => $change >= 0 ? 'up' : 'down',
+            ];
         }
 
         return $types;
+    }
+
+    private function calculateConversionRates(int $visitors, int $carts, int $purchases): array
+    {
+        return [
+            'visitor-to-purchase' => $visitors > 0 ? round(($purchases / $visitors) * 100, 1) : 0,
+            'visitor-to-cart'     => $visitors > 0 ? round(($carts / $visitors) * 100, 1) : 0,
+            'cart-to-purchase'    => $carts    > 0 ? round(($purchases / $carts) * 100, 1) : 0,
+        ];
     }
 
     /**
@@ -1371,6 +1369,21 @@ class DashboardService
 
         return (int) DB::query()
             ->fromSub($distinctVisitors, 'distinct_product_views')
+            ->count();
+    }
+
+    private function countCartCustomers(array $dateRange): int
+    {
+        return Order::whereBetween('created_at', $dateRange)
+            ->distinct('customer_id')
+            ->count();
+    }
+
+    private function countPurchaseCustomers(array $dateRange): int
+    {
+        return Order::whereBetween('created_at', $dateRange)
+            ->whereIn('status', StateMachineService::getValidStatuses())
+            ->distinct('customer_id')
             ->count();
     }
 
